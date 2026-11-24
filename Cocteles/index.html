@@ -12,7 +12,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- ══════════ SEO base ══════════ -->
 <title>Carta de Cócteles en Elche | ISLA Bar</title>
-<meta name="description" content="Carta de coctelería de ISLA Bar en Elche. Firmas con tequila Don Julio, cócteles tropicales, mojitos de la casa, cervezas y platos para compartir.">
+<meta name="description" content="Carta de coctelería de ISLA Bar en Elche. Firmas con tequila Don Julio, cócteles tropicales, mojitos de la casa con Bacardí, cervezas y platos para compartir.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="theme-color" content="#08080A">
 <link rel="canonical" href="https://www.islabrunchbar.com/Cocteles/">
@@ -21,7 +21,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ISLA Bar">
 <meta property="og:title" content="Carta de Cócteles en Elche | ISLA Bar">
-<meta property="og:description" content="Firmas con tequila Don Julio, cócteles tropicales, mojitos de la casa, cervezas y platos para compartir. Coctelería en el centro de Elche.">
+<meta property="og:description" content="Firmas con tequila Don Julio, cócteles tropicales, mojitos de la casa con Bacardí, cervezas y platos para compartir. Coctelería en el centro de Elche.">
 <meta property="og:url" content="https://www.islabrunchbar.com/Cocteles/">
 <meta property="og:locale" content="es_ES">
 <!-- ⚠️ Sustituye por una imagen real 1200x630 de la coctelería antes de publicar -->
@@ -33,7 +33,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- ══════════ Twitter Card ══════════ -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Carta de Cócteles en Elche | ISLA Bar">
-<meta name="twitter:description" content="Firmas con tequila Don Julio, cócteles tropicales, mojitos de la casa, cervezas y platos para compartir.">
+<meta name="twitter:description" content="Firmas con tequila Don Julio, cócteles tropicales, mojitos de la casa con Bacardí, cervezas y platos para compartir.">
 <meta name="twitter:image" content="https://www.islabrunchbar.com/og-image.jpg">
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%2308080A'/%3E%3Ctext x='50' y='70' font-family='Helvetica,Arial,sans-serif' font-size='62' font-weight='700' text-anchor='middle' fill='%23C6FF3D'%3EI%3C/text%3E%3C/svg%3E">
@@ -457,6 +457,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         {
           "@type": "MenuSection",
           "name": "Mojitos",
+          "description": "Mojitos de la casa con ron Bacardí y fruta natural, a elegir sabor.",
           "hasMenuItem": [
             {
               "@type": "MenuItem",
@@ -1014,9 +1015,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
 
 /* ---------- marca (Don Julio) ---------- */
 .house{background:var(--coal);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
-.house .brandline{display:flex;align-items:center;gap:16px;margin-bottom:26px;}
-.house .brandline span{font-size:10.5px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--amber);white-space:nowrap;}
-.house .brandline i{flex:1;height:1px;background:var(--line);}
+.brandline{display:flex;align-items:center;gap:16px;margin-bottom:26px;}
+.brandline span{font-size:10.5px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--amber);white-space:nowrap;}
+.brandline i{flex:1;height:1px;background:var(--line);}
+
+#mojitos .brandline{margin-bottom:22px;}
+#mojitos .brand-bat{display:block;width:42px;height:auto;color:var(--amber);opacity:.7;transition:opacity .3s,transform .5s var(--ease);}
+#mojitos .brandline:hover .brand-bat{opacity:1;transform:translateY(-2px);}
+#mojitos .brand-note{margin-top:16px;font-family:'Bodoni Moda',serif;font-style:italic;color:var(--txt);font-size:1.05rem;max-width:44ch;}
 
 /* ---------- texto en movimiento ---------- */
 .drift{overflow:hidden;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
@@ -1423,7 +1429,7 @@ function islaMedia(root){
 
 
 <!-- ══════════ MOJITOS ══════════ -->
-<section class="blk" id="mojitos"><div class="wrap"><div class="shead rv"><h2 data-i18n="h_mojitos">Mojitos</h2><p class="k" data-i18n="sec_mojitos_note">Con fruta natural de la isla, a elegir sabor.</p></div><div class="ls plain"><div class="li rv"><h4 data-i18n="mojito_tradicional">Tradicional</h4><span class="price">7,50 €</span></div><div class="li rv"><h4 data-i18n="mojito_maracuya">Maracuyá</h4><span class="price">8,00 €</span></div><div class="li rv"><h4 data-i18n="mojito_mango">Mango</h4><span class="price">8,00 €</span></div><div class="li rv"><h4 data-i18n="mojito_coco">Coco</h4><span class="price">8,50 €</span></div><div class="li rv"><h4 data-i18n="mojito_fresa">Fresa</h4><span class="price">8,00 €</span></div><div class="li rv"><h4 data-i18n="mojito_pina">Piña</h4><span class="price">8,00 €</span></div></div><p class="ing rv" style="margin-top:22px" data-i18n="note_second_round">¿Segunda ronda? Cambia de fruta y pide algo al centro.</p></div></section>
+<section class="blk" id="mojitos"><div class="wrap"><div class="brandline rv"><span>Bacard&#237; &#215; ISLA</span><svg class="brand-bat" viewBox="0 0 64 32" role="img" aria-label="Murciélago" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor"><path id="batHalf" d="M32 7 L33.5 2.5 L35.5 7.5 Q36.5 9 36 12 C42 9 52 5 62 6 Q58 14 55 16.5 Q52.5 14.5 49.5 20 Q46.5 18.5 43 23.5 Q39.5 22 36.5 27 L32 25 Z"/><use href="#batHalf" transform="matrix(-1 0 0 1 64 0)"/></g></svg><i></i></div><div class="shead rv"><h2 data-i18n="h_mojitos">Mojitos</h2><p class="k" data-i18n="sec_mojitos_note">Con fruta natural de la isla, a elegir sabor.</p><p class="brand-note" data-i18n="note_mojito_bacardi">Hierbabuena fresca, lima y ron Bacardí: el mojito, a nuestra manera isleña.</p></div><div class="ls plain"><div class="li rv"><h4 data-i18n="mojito_tradicional">Tradicional</h4><span class="price">7,50 €</span></div><div class="li rv"><h4 data-i18n="mojito_maracuya">Maracuyá</h4><span class="price">8,00 €</span></div><div class="li rv"><h4 data-i18n="mojito_mango">Mango</h4><span class="price">8,00 €</span></div><div class="li rv"><h4 data-i18n="mojito_coco">Coco</h4><span class="price">8,50 €</span></div><div class="li rv"><h4 data-i18n="mojito_fresa">Fresa</h4><span class="price">8,00 €</span></div><div class="li rv"><h4 data-i18n="mojito_pina">Piña</h4><span class="price">8,00 €</span></div></div><p class="ing rv" style="margin-top:22px" data-i18n="note_second_round">¿Segunda ronda? Cambia de fruta y pide algo al centro.</p></div></section>
 
 <!-- ══════════ FOOD · acceso rapido ══════════ -->
 <section class="blk blk-tight" id="food"><div class="wrap"><div class="shead rv"><h2 data-i18n="h_food">Para compartir</h2><p class="k" data-i18n="k_food">Algo que picar. Algo que beber. Quédate un rato más.</p></div>
@@ -1560,6 +1566,7 @@ function islaMedia(root){
       sec_beer_sub: "Estrella Galicia, ice cold. Gluten free and 0.0 always available.",
       sec_beer_special_sub: "Beer, ISLA style.",
       sec_mojitos_note: "Made with natural island fruit, pick your flavor.",
+      note_mojito_bacardi: "Fresh mint, lime and Bacardí rum: the mojito, island style.",
       note_second_round: "Second round? Switch the fruit and order something for the table.",
       sec_brioche_note: "Our house classic: fluffy, toasted brioche filled with our signature combinations. Dishes made for one.",
       sec_brioche_upgrade: "Swap your sauce for Peach Spicy or Miel Picante Pro for +€0.50 each.",
@@ -1716,6 +1723,7 @@ function islaMedia(root){
       sec_beer_sub: "Estrella Galicia bien fraîche. Sans gluten et 0.0 toujours disponibles.",
       sec_beer_special_sub: "La bière, version ISLA.",
       sec_mojitos_note: "Avec des fruits naturels de l'île, au choix.",
+      note_mojito_bacardi: "Menthe fraîche, citron vert et rhum Bacardí : le mojito, à notre façon insulaire.",
       note_second_round: "Deuxième tournée ? Changez de fruit et prenez quelque chose à partager.",
       sec_brioche_note: "Notre classique maison : brioche moelleuse, toastée et garnie de nos combinaisons signature. Des plats pensés pour une personne.",
       sec_brioche_upgrade: "Passez à la sauce Peach Spicy ou Miel Picante Pro pour +0,50 € chacune.",
