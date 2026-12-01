@@ -2733,6 +2733,70 @@ body.menu-inside .sub-nav{background:rgba(244,236,229,.82)!important}
 .sub-tab-season{background:linear-gradient(135deg,#F8E6E2 0%,#EBC9C6 100%);color:#8E1B2D;border-color:#B5283A;font-weight:700}
 body.menu-inside .sub-nav .sub-tab-season.on{background:linear-gradient(135deg,#14472F 0%,#8E1B2D 100%)!important;color:#fff!important;border-color:#14472F}
 </style>
+<style id="isla-peru-experience">
+/* ISLA · Café de Perú — "Experiencia en boca" v2 (compacta). Paleta navideña pino/rojo/nieve */
+.pe-card{position:relative;overflow:hidden;margin:0 0 12px;padding:14px 14px 13px;border-radius:18px;color:#FBF7F0;
+  background:radial-gradient(circle at 96% -10%,rgba(200,50,63,.40),transparent 55%),linear-gradient(150deg,#14472F 0%,#0F2E20 62%,#0A2016 100%);
+  box-shadow:0 8px 22px rgba(10,32,22,.32);touch-action:pan-y}
+.pe-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pe-badge{display:inline-flex;align-items:center;gap:4px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;background:#B5283A;color:#fff;border-radius:20px;padding:2px 9px;margin-bottom:5px}
+.pe-name{font-family:'Cormorant Garamond',serif;font-size:23px;font-weight:600;line-height:1;color:#FBF7F0}
+.pe-price{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;line-height:1;white-space:nowrap;color:#fff;transition:transform .22s cubic-bezier(.16,1,.3,1)}
+.pe-price.pop{transform:scale(1.14)}
+
+/* control segmentado con indicador deslizante */
+.pe-seg{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin-top:11px;padding:3px;border-radius:13px;background:rgba(251,247,240,.1);--i:0}
+.pe-ind{position:absolute;left:3px;top:3px;bottom:3px;width:calc((100% - 6px)/4);border-radius:10px;background:#FBF7F0;
+  transform:translateX(calc(var(--i)*100%));transition:transform .38s cubic-bezier(.16,1,.3,1);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.pe-opt{position:relative;z-index:1;appearance:none;-webkit-appearance:none;border:0;background:none;font-family:inherit;cursor:pointer;
+  color:#DCEBE0;font-size:11.5px;font-weight:500;min-height:36px;padding:0 2px;border-radius:10px;transition:color .25s}
+.pe-opt[aria-checked="true"]{color:#14301F;font-weight:700}
+
+/* escenario: taza + medidores */
+.pe-stage{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;margin-top:12px}
+.pe-cupwrap{display:flex;flex-direction:column;align-items:center;gap:7px}
+.pe-cup{position:relative;width:62px;height:70px;margin-right:12px}
+.pe-glass{position:absolute;inset:0;border:2px solid rgba(251,247,240,.6);border-radius:7px 7px 24px 24px;overflow:hidden;background:rgba(251,247,240,.07);
+  display:flex;flex-direction:column-reverse}
+.pe-glass::after{content:'';position:absolute;top:6px;left:6px;width:5px;bottom:18px;border-radius:5px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0));pointer-events:none}
+.pe-cup::after{content:'';position:absolute;right:-13px;top:16px;width:15px;height:28px;border:3px solid rgba(251,247,240,.6);border-left:0;border-radius:0 15px 15px 0}
+.pe-l{width:100%;height:0;flex:none;transition:height .7s cubic-bezier(.16,1,.3,1),background-color .4s}
+.pe-l.c{background:#3A2014}
+.pe-l.c.crema{background:linear-gradient(180deg,#C08B5E 0,#C08B5E 13%,#3A2014 13%)}
+.pe-l.m{background:#F3E6D3}
+.pe-l.m.veg{background:#E9DDBF}
+.pe-l.f{background:#FFFDF8}
+.pe-steam{position:absolute;left:0;right:0;top:-15px;height:14px;display:flex;justify-content:center;gap:9px;pointer-events:none}
+.pe-steam i{width:3px;height:12px;border-radius:3px;background:rgba(251,247,240,.55);opacity:0;animation:peSteam 2.6s ease-in-out infinite}
+.pe-steam i:nth-child(2){animation-delay:.9s}.pe-steam i:nth-child(3){animation-delay:1.7s}
+@keyframes peSteam{0%{opacity:0;transform:translateY(4px) scaleY(.6)}40%{opacity:.7}100%{opacity:0;transform:translateY(-6px) scaleY(1)}}
+.pe-cap{font-size:10.5px;line-height:1.3;text-align:center;color:#CFE3D5;max-width:96px;min-height:27px}
+.pe-bars{display:grid;gap:9px}
+.pe-bar{display:grid;grid-template-columns:70px 1fr;gap:8px;align-items:center;font-size:11px;color:#E6F0E8}
+.pe-track{height:6px;border-radius:6px;background:rgba(251,247,240,.14);overflow:hidden}
+.pe-fill{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#E5606E,#FBF7F0);transition:width .75s cubic-bezier(.16,1,.3,1)}
+
+/* recorrido en boca */
+.pe-journey{margin-top:12px;border-radius:14px;background:rgba(251,247,240,.09);padding:5px}
+.pe-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.pe-step{appearance:none;-webkit-appearance:none;border:0;background:none;font-family:inherit;cursor:pointer;color:#DCEBE0;display:flex;align-items:center;justify-content:center;gap:5px;
+  font-size:11px;font-weight:500;min-height:34px;border-radius:10px;transition:background .25s,color .25s}
+.pe-step[aria-pressed="true"]{background:#B5283A;color:#fff;font-weight:700}
+.pe-text{padding:8px 9px 6px;font-size:12.5px;line-height:1.45;min-height:44px;transition:opacity .2s,transform .2s}
+.pe-text.swap{opacity:0;transform:translateY(3px)}
+
+/* leche vegetal */
+.pe-plant{appearance:none;-webkit-appearance:none;width:100%;margin-top:9px;display:flex;align-items:center;gap:9px;padding:0 3px 0 0;border:0;background:none;font-family:inherit;color:#E6F0E8;font-size:12px;cursor:pointer;text-align:left;min-height:34px;transition:opacity .3s}
+.pe-plant[aria-disabled="true"]{opacity:.38;cursor:default}
+.pe-sw{position:relative;flex:none;width:38px;height:22px;border-radius:22px;background:rgba(251,247,240,.2);transition:background .25s}
+.pe-sw::after{content:'';position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.pe-plant[aria-checked="true"] .pe-sw{background:#2F8F5F}
+.pe-plant[aria-checked="true"] .pe-sw::after{transform:translateX(16px)}
+.pe-plant b{color:#fff;margin-left:auto;font-weight:600}
+.pe-opt:focus-visible,.pe-step:focus-visible,.pe-plant:focus-visible{outline:2px solid #fff;outline-offset:1px}
+@media (prefers-reduced-motion:reduce){.pe-ind,.pe-l,.pe-fill,.pe-text,.pe-price,.pe-sw,.pe-sw::after{transition:none}.pe-steam{display:none}}
+</style>
+
 </head>
 <body class="menu-landing">
 <!-- Google Tag Manager (noscript) -->
@@ -3150,6 +3214,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <p class="group-label" data-en="Special coffees" data-fr="Cafés spéciaux">Cafés especiales</p>
+    <!-- ☕ CAFÉ DE PERÚ · Experiencia en boca v2 (datos y textos editables en <script id="isla-peru-experience-js">) -->
+    <div class="pe-card" id="pe-card" role="group">
+      <div class="pe-top">
+        <div>
+          <span class="pe-badge" id="pe-badge"></span>
+          <p class="pe-name" id="pe-name"></p>
+        </div>
+        <p class="pe-price" id="pe-price"></p>
+      </div>
+      <div class="pe-seg" id="pe-seg" role="radiogroup"><span class="pe-ind" aria-hidden="true"></span></div>
+      <div class="pe-stage">
+        <div class="pe-cupwrap">
+          <div class="pe-cup" aria-hidden="true">
+            <div class="pe-steam"><i></i><i></i><i></i></div>
+            <div class="pe-glass"><div class="pe-l c" id="pe-lc"></div><div class="pe-l m" id="pe-lm"></div><div class="pe-l f" id="pe-lf"></div></div>
+          </div>
+          <p class="pe-cap" id="pe-cap"></p>
+        </div>
+        <div class="pe-bars" id="pe-bars"></div>
+      </div>
+      <div class="pe-journey">
+        <div class="pe-steps" id="pe-steps"></div>
+        <p class="pe-text" id="pe-text" aria-live="polite"></p>
+      </div>
+      <button type="button" class="pe-plant" id="pe-plant" role="switch" aria-checked="false"><span class="pe-sw" aria-hidden="true"></span><span id="pe-plant-l"></span><b id="pe-plant-p"></b></button>
+    </div>
     <div class="card card-pumpkin">
       <span class="badge badge-pumpkin">🎄 <span data-en="Seasonal" data-fr="De saison">De temporada</span></span>
       <div class="card-row">
@@ -6873,6 +6963,124 @@ body.menu-inside .isla-nav-shell::after{
 })();
 </script>
 
+
+<script id="isla-peru-experience-js">
+/* ISLA · Café de Perú — Experiencia en boca v2.
+   EDITABLE AQUÍ: precios (price), leche vegetal (PLANT), barras (bars: dulzor, intensidad, cuerpo, acidez, 0-5),
+   capas de la taza (layers: % café, leche, espuma) y textos ES/EN/FR. Las notas de cata son una propuesta. */
+(function(){
+  var card=document.getElementById('pe-card'); if(!card) return;
+  var PLANT=0.40;
+  var PREPS=[
+    {id:'espresso',price:2.00,milk:false,crema:true, bars:[3,5,4,3],layers:[100,0,0]},
+    {id:'cortado', price:2.20,milk:true, crema:false,bars:[4,4,4,2],layers:[55,45,0]},
+    {id:'leche',   price:2.50,milk:true, crema:false,bars:[4,3,3,2],layers:[38,62,0]},
+    {id:'cappu',   price:3.00,milk:true, crema:false,bars:[5,2,3,1],layers:[34,33,33]}
+  ];
+  var STEPS=[{id:'aroma',emoji:'👃'},{id:'sip',emoji:'👅'},{id:'end',emoji:'✨'}];
+  var es2=function(n){return n.toFixed(2).replace('.',',')+'€'};
+  var T={
+    es:{badge:'🇵🇪 Nuevo · Perú',name:'Café de Perú',
+      preps:{espresso:'Espresso',cortado:'Cortado',leche:'Con leche',cappu:'Cappuccino'},
+      caps:{espresso:'Solo café',cortado:'Café con un toque de leche',leche:'Mitad café, mitad leche',cappu:'Café, leche y espuma'},
+      bars:['Dulzor','Intensidad','Cuerpo','Acidez'],
+      steps:{aroma:'Aroma',sip:'Primer sorbo',end:'Retrogusto'},
+      text:{aroma:'Cacao tostado y panela, con un toque de naranja dulce.',
+            sip:'Dulce y redondo: chocolate con leche, caramelo y una acidez suave y limpia.',
+            end:'Largo y limpio, con recuerdo a frutos secos tostados y cacao.'},
+      plant:'Leche vegetal',fmt:es2,plus:'+'+es2(PLANT)},
+    en:{badge:'🇵🇪 New · Peru',name:'Peruvian Coffee',
+      preps:{espresso:'Espresso',cortado:'Cortado',leche:'Milk',cappu:'Cappuccino'},
+      caps:{espresso:'Just coffee',cortado:'Coffee with a touch of milk',leche:'Half coffee, half milk',cappu:'Coffee, milk and foam'},
+      bars:['Sweetness','Intensity','Body','Acidity'],
+      steps:{aroma:'Aroma',sip:'First sip',end:'Aftertaste'},
+      text:{aroma:'Toasted cocoa and panela, with a hint of sweet orange.',
+            sip:'Sweet and round: milk chocolate, caramel and a soft, clean acidity.',
+            end:'Long and clean, echoing toasted nuts and cocoa.'},
+      plant:'Plant-based milk',fmt:function(n){return '€'+n.toFixed(2)},plus:'+€'+PLANT.toFixed(2)},
+    fr:{badge:'🇵🇪 Nouveau · Pérou',name:'Café du Pérou',
+      preps:{espresso:'Espresso',cortado:'Cortado',leche:'Au lait',cappu:'Cappuccino'},
+      caps:{espresso:'Café seul',cortado:'Café avec une touche de lait',leche:'Moitié café, moitié lait',cappu:'Café, lait et mousse'},
+      bars:['Douceur','Intensité','Corps','Acidité'],
+      steps:{aroma:'Arôme',sip:'1re gorgée',end:'Arrière-goût'},
+      text:{aroma:'Cacao torréfié et panela, avec une touche d’orange douce.',
+            sip:'Doux et rond : chocolat au lait, caramel et une acidité douce et nette.',
+            end:'Long et net, avec un souvenir de fruits secs grillés et de cacao.'},
+      plant:'Lait végétal',fmt:es2,plus:'+'+es2(PLANT)}
+  };
+  var $=function(id){return document.getElementById(id)};
+  var prep=0,step=0,plant=false,shown=false,touched=false,timers=[];
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function L(){var l=(document.documentElement.lang||'es').slice(0,2);return T[l]||T.es}
+
+  var seg=$('pe-seg'),bars=$('pe-bars'),steps=$('pe-steps'),sw=$('pe-plant');
+  PREPS.forEach(function(p,i){
+    var b=document.createElement('button');b.type='button';b.className='pe-opt';b.setAttribute('role','radio');
+    b.addEventListener('click',function(){pick(i)});
+    b.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();var n=(prep+(e.key==='ArrowRight'?1:PREPS.length-1))%PREPS.length;pick(n);seg.querySelectorAll('.pe-opt')[n].focus()}
+    });
+    seg.appendChild(b);
+  });
+  for(var k=0;k<4;k++){var r=document.createElement('div');r.className='pe-bar';r.innerHTML='<span></span><span class="pe-track"><span class="pe-fill"></span></span>';bars.appendChild(r)}
+  STEPS.forEach(function(s,i){
+    var b=document.createElement('button');b.type='button';b.className='pe-step';
+    b.innerHTML='<span aria-hidden="true">'+s.emoji+'</span><span></span>';
+    b.addEventListener('click',function(){touched=true;stop();setStep(i)});
+    steps.appendChild(b);
+  });
+  sw.addEventListener('click',function(){
+    if(!PREPS[prep].milk)return;touched=true;stop();plant=!plant;paint(true);
+  });
+  function pick(i){touched=true;stop();prep=i;if(!PREPS[i].milk)plant=false;paint(true)}
+
+  /* deslizar a izquierda/derecha sobre la tarjeta cambia de preparación */
+  var sx=0,sy=0;
+  card.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
+  card.addEventListener('touchend',function(e){
+    var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+    if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.6){pick(Math.max(0,Math.min(PREPS.length-1,prep+(dx<0?1:-1))))}
+  },{passive:true});
+
+  function setStep(i){
+    step=i;var t=$('pe-text');
+    if(reduce){paintStep();return}
+    t.classList.add('swap');setTimeout(function(){paintStep();t.classList.remove('swap')},140);
+  }
+  function paintStep(){
+    $('pe-text').textContent=L().text[STEPS[step].id];
+    [].forEach.call(steps.children,function(b,i){b.setAttribute('aria-pressed',i===step)});
+  }
+  function paint(pop){
+    var d=L(),p=PREPS[prep];
+    $('pe-badge').textContent=d.badge;$('pe-name').textContent=d.name;$('pe-cap').textContent=d.caps[p.id];
+    var total=p.price+(plant&&p.milk?PLANT:0),pr=$('pe-price');pr.textContent=d.fmt(total);
+    if(pop&&!reduce){pr.classList.add('pop');setTimeout(function(){pr.classList.remove('pop')},180)}
+    seg.style.setProperty('--i',prep);
+    [].forEach.call(seg.querySelectorAll('.pe-opt'),function(b,i){b.textContent=d.preps[PREPS[i].id];b.setAttribute('aria-checked',i===prep);b.tabIndex=i===prep?0:-1});
+    $('pe-lc').style.height=p.layers[0]+'%';$('pe-lm').style.height=p.layers[1]+'%';$('pe-lf').style.height=p.layers[2]+'%';
+    $('pe-lc').classList.toggle('crema',p.crema);$('pe-lm').classList.toggle('veg',plant&&p.milk);
+    [].forEach.call(bars.children,function(r,i){r.children[0].textContent=d.bars[i];r.children[1].firstChild.style.width=shown?(p.bars[i]*20)+'%':'0%'});
+    [].forEach.call(steps.children,function(b,i){b.children[1].textContent=d.steps[STEPS[i].id]});
+    $('pe-plant-l').textContent=d.plant;$('pe-plant-p').textContent=d.plus;
+    sw.setAttribute('aria-checked',plant&&p.milk);sw.setAttribute('aria-disabled',!p.milk);
+    paintStep();
+  }
+  function stop(){timers.forEach(clearTimeout);timers=[]}
+  function autoplay(){
+    if(reduce||touched)return;
+    [1,2,0].forEach(function(s,n){timers.push(setTimeout(function(){if(!touched)setStep(s)},2600*(n+1)))});
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      if(es[0].isIntersecting&&!shown){shown=true;paint(false);autoplay();io.disconnect()}
+    },{threshold:.5});
+    io.observe(card);
+  }else{shown=true}
+  new MutationObserver(function(){paint(false)}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  paint(false);
+})();
+</script>
 
 </body>
 </html>
