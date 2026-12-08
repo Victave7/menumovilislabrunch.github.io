@@ -205,6 +205,33 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         },
         {
           "@type": "MenuSection",
+          "name": "ISLA Christmas Collection",
+          "hasMenuItem": [
+            {
+              "@type": "MenuItem",
+              "name": "Sol de Diciembre",
+              "description": "Don Julio Blanco · Aperol · Naranja · Maracuyá · Vainilla · Soda. Refrescante, cítrico y burbujeante."
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Christmas in Paradise",
+              "description": "Don Julio Blanco · Arándanos rojos · Leche de coco · Vainilla · Lima. Afrutado, exótico y delicadamente cremoso."
+            },
+            {
+              "@type": "MenuItem",
+              "name": "White Christmas",
+              "description": "Brugal Blanco · Leche de coco · Nata · Chocolate blanco · Vainilla. Suave, sedoso y envolvente."
+            },
+            {
+              "@type": "MenuItem",
+              "name": "Grinch",
+              "description": "Don Julio Blanco · Matcha · Leche de coco · Vainilla. Atrevido, cremoso y sorprendente."
+            }
+          ],
+          "description": "Edición limitada de Navidad: cuatro cócteles de autor con el espíritu tropical de ISLA."
+        },
+        {
+          "@type": "MenuSection",
           "name": "Don Julio Signature",
           "hasMenuItem": [
             {
@@ -1156,6 +1183,41 @@ section[id]{scroll-margin-top:124px;}
 .djx-more:hover{color:var(--snow);}
 .djx-more:hover svg{transform:translateY(5px);}
 
+/* ---------- ISLA Christmas Collection ---------- */
+#navidad.xc{padding:0;overflow:hidden;position:relative;background:linear-gradient(180deg,#0B1A12 0%,#0E2018 46%,#0A0C0B 100%);border-top:0;}
+#navidad.xc::before{content:"";display:block;height:6px;background:repeating-linear-gradient(135deg,var(--berry) 0 10px,var(--snow) 10px 20px);}
+.xc-head{position:relative;padding:clamp(52px,9vh,104px) 0 clamp(30px,5vh,56px);background:radial-gradient(60% 90% at 85% 0%,rgba(232,86,106,.2),transparent 68%),radial-gradient(50% 80% at 0% 100%,rgba(47,122,82,.22),transparent 70%);}
+.xc-head .xmas-tag{margin-bottom:22px;}
+.xc-head h2{font-size:clamp(3.2rem,13vw,7.6rem);line-height:.92;letter-spacing:-.025em;}
+.xc-head h2 em{font-style:italic;color:var(--berry-l);}
+.xc-lead{margin-top:24px;max-width:46ch;font-size:clamp(16px,2.4vw,19px);color:var(--txt);opacity:.84;}
+.xc-sub{display:flex;align-items:center;gap:16px;margin:0 0 clamp(18px,3vw,28px);}
+.xc-sub span{font-size:10.5px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--berry-l);white-space:nowrap;}
+.xc-sub i{flex:1;height:1px;background:linear-gradient(90deg,rgba(232,86,106,.5),var(--line));}
+.xc-feat{display:grid;grid-template-columns:1fr;gap:clamp(18px,3vw,32px);}
+@media(min-width:760px){.xc-feat{grid-template-columns:1fr 1fr;}}
+.xc-card{--a:#F0A04B;--rgb:240,160,75;position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(440px,64vw,580px);padding:clamp(24px,3.4vw,40px);
+  border:1px solid rgba(var(--rgb),.42);border-radius:4px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(90% 70% at 82% 0%,rgba(var(--rgb),.3),transparent 70%),linear-gradient(180deg,#12261C,#09100C);transition:border-color .5s var(--ease),transform .6s var(--ease);}
+.xc-card.par{--a:#E8566A;--rgb:232,86,106;}
+.xc-ph{position:absolute;inset:0;z-index:-1;}
+.xc-ph img{width:100%;height:100%;object-fit:cover;opacity:.62;}
+.xc-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,16,12,.15) 0%,rgba(9,16,12,.55) 55%,rgba(9,16,12,.94) 100%);}
+.xc-glyph{position:absolute;top:clamp(14px,2.4vw,24px);right:clamp(18px,2.8vw,30px);font-size:clamp(3.6rem,10vw,6rem);line-height:1;color:rgba(var(--rgb),.34);pointer-events:none;}
+.xc-badge{position:absolute;top:clamp(20px,3vw,28px);left:clamp(20px,3vw,32px);padding:7px 14px;font-size:10px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--snow);border:1px solid rgba(var(--rgb),.7);border-radius:999px;background:rgba(var(--rgb),.22);}
+.xc-card h3{font-size:clamp(2.3rem,5.6vw,3.5rem);line-height:.95;letter-spacing:-.02em;}
+.xc-card h3 em{font-style:italic;color:var(--a);}
+.xc-desc{margin-top:16px;max-width:38ch;font-size:15.5px;line-height:1.55;color:var(--txt);opacity:.84;}
+.xc-card .djx-ing{margin-top:20px;}
+#navidad .djx-ing .chip:first-child{border-color:rgba(var(--rgb),.7);color:var(--a);}
+@media(hover:hover){.xc-card:hover{border-color:rgba(var(--rgb),.85);transform:translateY(-4px);}}
+.xc-list{border-top:1px solid var(--line);margin-top:clamp(40px,7vh,72px);}
+#navidad .djx-row .xc-desc{margin-top:10px;max-width:56ch;font-size:15px;}
+#navidad .djx-row .djx-ing{margin-top:16px;}
+.xc-foot{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:clamp(40px,7vh,72px) 0 clamp(56px,9vh,104px);}
+.xc-foot p{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-size:clamp(1.4rem,4.6vw,2.3rem);line-height:1.2;color:var(--snow);}
+.xc-foot span{font-size:10.5px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--berry-l);padding:8px 16px;border:1px solid rgba(232,86,106,.5);border-radius:999px;}
+
 </style>
 </head>
 <body>
@@ -1197,11 +1259,9 @@ var ISLA_MEDIA = {
   liLingote    : "fotos/lingotes.png",
   liFru        : "fotos/frucreation.png",
 
-  /* autumn signatures — coleccion de otono (formato recomendado: .webp, 4:5 los cocteles, 16:10 hero y editorial) */
-  autumn1      : "fotos/donjuliopump.jpg",
-  autumn2      : "fotos/cocopump.jpg",
-  autumn3      : "fotos/chaipump12.jpg",
-  autumn4      : "fotos/oldpump.jpg",
+  /* ISLA Christmas Collection — fotos de los dos cócteles protagonistas (4:5). Si se deja vacío, la tarjeta usa su fondo degradado. */
+  xmasSol      : "fotos/xmas.png",
+  xmasParadise : "fotos/xmasparadise.png",
 
   /* Don Julio Signature: foto de fondo de la cabecera (opcional, horizontal) */
   djHero       : "",
@@ -1238,6 +1298,7 @@ function islaMedia(root){
   <div class="wrap nav-in">
     <a href="https://www.islabrunchbar.com/" class="brand"><img src="fotos/logo.png" alt="ISLA Cocktails Bar" width="800" height="400"></a>
     <div class="nav-links">
+      <a href="#navidad" data-i18n="nav_xmas">Navidad</a>
       <a href="#firmas" data-i18n="nav_dj">Don Julio</a>
       <a href="#selection" data-i18n="nav_cocktails">Cocktails</a>
       <a href="#mojitos" data-i18n="nav_mojitos">Mojitos</a>
@@ -1258,7 +1319,8 @@ function islaMedia(root){
 </nav>
 
 <div class="sheet" id="sheet">
-  <a href="#firmas" data-i18n="nav_dj">Don Julio</a>
+  <a href="#navidad" data-i18n="nav_xmas">Navidad</a>
+      <a href="#firmas" data-i18n="nav_dj">Don Julio</a>
       <a href="#selection" data-i18n="nav_cocktails">Cocktails</a>
       <a href="#mojitos" data-i18n="nav_mojitos">Mojitos</a>
       <a href="#cervezas" data-i18n="nav_beers">Cervezas</a>
@@ -1336,6 +1398,57 @@ function islaMedia(root){
 <h2 class="rv">ISLA <em>Cocktails</em> Bar</h2>
 <p class="part-sub rv">Tropical Spirit · Signature Cocktails</p>
 </div></section>
+
+<!-- ISLA CHRISTMAS COLLECTION -->
+<section class="blk house xc" id="navidad" aria-labelledby="xcTitle">
+<div class="xc-head"><div class="wrap">
+  <span class="xmas-tag rv" data-i18n="xc_tag">Edición limitada · Cócteles de autor</span>
+  <h2 class="rv" id="xcTitle">ISLA<br><em>Christmas</em> Collection</h2>
+  <p class="xc-lead rv" data-i18n="xc_lead">La magia de la Navidad con el espíritu tropical de ISLA. Cuatro creaciones exclusivas para brindar esta temporada.</p>
+</div></div>
+<div class="wrap">
+  <div class="xc-sub rv"><span data-i18n="xc_top">Los imprescindibles</span><i></i></div>
+  <div class="xc-feat">
+    <article class="xc-card rv">
+      <div class="xc-ph" aria-hidden="true"><img data-media="xmasSol" alt="Sol de Diciembre" loading="lazy" decoding="async"></div>
+      <span class="xc-glyph" aria-hidden="true">✦</span>
+      <span class="xc-badge" data-i18n="xc_fav">Favorito de la temporada</span>
+      <h3>Sol de <em>Diciembre</em></h3>
+      <p class="xc-desc" data-i18n="xc_sol_d">Refrescante, cítrico y burbujeante, con el equilibrio perfecto entre lo dulce y lo amargo.</p>
+      <p class="djx-ing" data-i18n="xc_sol_i">Don Julio Blanco · Aperol · Naranja · Maracuyá · Vainilla · Soda.</p>
+    </article>
+    <article class="xc-card par rv d1">
+      <div class="xc-ph" aria-hidden="true"><img data-media="xmasParadise" alt="Christmas in Paradise" loading="lazy" decoding="async"></div>
+      <span class="xc-glyph" aria-hidden="true">✦</span>
+      <span class="xc-badge" data-i18n="xc_fav">Favorito de la temporada</span>
+      <h3>Christmas <em>in Paradise</em></h3>
+      <p class="xc-desc" data-i18n="xc_par_d">Afrutado, exótico y delicadamente cremoso. Una Navidad en el paraíso.</p>
+      <p class="djx-ing" data-i18n="xc_par_i">Don Julio Blanco · Arándanos rojos · Leche de coco · Vainilla · Lima.</p>
+    </article>
+  </div>
+
+  <div class="xc-list">
+    <div class="xc-sub rv" style="margin-top:clamp(28px,5vh,48px)"><span data-i18n="xc_more">También en la colección</span><i></i></div>
+    <article class="djx-row rv" style="--a:#DCE6F2;--rgb:220,230,242">
+      <span class="djx-num" aria-hidden="true">03</span>
+      <div class="djx-body"><h3>White Christmas</h3>
+        <p class="xc-desc" data-i18n="xc_wh_d">Suave, sedoso y envolvente, con un irresistible toque dulce.</p>
+        <p class="djx-ing" data-i18n="xc_wh_i">Brugal Blanco · Leche de coco · Nata · Chocolate blanco · Vainilla.</p></div>
+    </article>
+    <article class="djx-row rv" style="--a:#6FBF8E;--rgb:111,191,142">
+      <span class="djx-num" aria-hidden="true">04</span>
+      <div class="djx-body"><h3>Grinch</h3>
+        <p class="xc-desc" data-i18n="xc_gr_d">Una combinación atrevida, cremosa y sorprendente que rompe con la tradición navideña.</p>
+        <p class="djx-ing" data-i18n="xc_gr_i">Don Julio Blanco · Matcha · Leche de coco · Vainilla.</p></div>
+    </article>
+  </div>
+
+  <div class="xc-foot rv">
+    <p data-i18n="xc_end">Cuatro formas de vivir la Navidad. Una sola ISLA.</p>
+    <span data-i18n="xc_limited">Disponible por tiempo limitado.</span>
+  </div>
+</div>
+</section>
 
 <!-- DON JULIO SIGNATURE -->
 <section class="blk house djx" id="firmas">
@@ -1526,6 +1639,22 @@ function islaMedia(root){
   var translations = {
     en: {
       "x_dj_tag": "The house speciality",
+      "xc_tag": "Limited edition · Signature cocktails",
+      "xc_lead": "The magic of Christmas with the tropical spirit of ISLA. Four exclusive creations to toast the season.",
+      "xc_top": "The must-tries",
+      "xc_fav": "Season favourite",
+      "xc_more": "Also in the collection",
+      "xc_sol_d": "Refreshing, citrusy and sparkling, with the perfect balance of sweet and bitter.",
+      "xc_sol_i": "Don Julio Blanco · Aperol · Orange · Passion fruit · Vanilla · Soda.",
+      "xc_par_d": "Fruity, exotic and delicately creamy. Christmas in paradise.",
+      "xc_par_i": "Don Julio Blanco · Cranberry · Coconut milk · Vanilla · Lime.",
+      "xc_wh_d": "Smooth, silky and enveloping, with an irresistible sweet touch.",
+      "xc_wh_i": "Brugal Blanco · Coconut milk · Cream · White chocolate · Vanilla.",
+      "xc_gr_d": "A bold, creamy and surprising combination that breaks with Christmas tradition.",
+      "xc_gr_i": "Don Julio Blanco · Matcha · Coconut milk · Vanilla.",
+      "xc_end": "Four ways to live Christmas. One ISLA.",
+      "xc_limited": "Available for a limited time.",
+      "nav_xmas": "Christmas",
       "x_tab_bar": "Cocktails",
       "x_tab_food": "Food",
       "x_tabs_aria": "Menu",
@@ -1720,6 +1849,22 @@ function islaMedia(root){
     },
     fr: {
       "x_dj_tag": "Notre spécialité",
+      "xc_tag": "Édition limitée · Cocktails signature",
+      "xc_lead": "La magie de Noël avec l’esprit tropical d’ISLA. Quatre créations exclusives pour trinquer cette saison.",
+      "xc_top": "Les incontournables",
+      "xc_fav": "Favori de la saison",
+      "xc_more": "Aussi dans la collection",
+      "xc_sol_d": "Rafraîchissant, acidulé et pétillant, avec l’équilibre parfait entre le sucré et l’amer.",
+      "xc_sol_i": "Don Julio Blanco · Aperol · Orange · Fruit de la passion · Vanille · Soda.",
+      "xc_par_d": "Fruité, exotique et délicatement crémeux. Noël au paradis.",
+      "xc_par_i": "Don Julio Blanco · Canneberges · Lait de coco · Vanille · Citron vert.",
+      "xc_wh_d": "Doux, soyeux et enveloppant, avec une touche sucrée irrésistible.",
+      "xc_wh_i": "Brugal Blanco · Lait de coco · Crème · Chocolat blanc · Vanille.",
+      "xc_gr_d": "Une combinaison audacieuse, crémeuse et surprenante qui rompt avec la tradition de Noël.",
+      "xc_gr_i": "Don Julio Blanco · Matcha · Lait de coco · Vanille.",
+      "xc_end": "Quatre façons de vivre Noël. Un seul ISLA.",
+      "xc_limited": "Disponible pour une durée limitée.",
+      "nav_xmas": "Noël",
       "x_tab_bar": "Cocktails",
       "x_tab_food": "Cuisine",
       "x_tabs_aria": "Carte",
@@ -1966,7 +2111,7 @@ function islaMedia(root){
 
   /* resalta en la barra la categoría que se está viendo */
   var spyLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"], .sheet > a[href^="#"]'));
-  var spyMap = [['cocteleria','cocteleria'],['firmas','firmas'],['selection','selection'],['spritz','selection'],['clasicos','selection'],['mojitos','mojitos'],['sinalcohol','selection'],['cervezas','cervezas'],['food','food']];
+  var spyMap = [['cocteleria','cocteleria'],['navidad','navidad'],['firmas','firmas'],['selection','selection'],['spritz','selection'],['clasicos','selection'],['mojitos','mojitos'],['sinalcohol','selection'],['cervezas','cervezas'],['food','food']];
   var spyStarts = spyMap.map(function(p){ return { id: p[1], el: document.getElementById(p[0]) }; });
   var spyEnd = document.querySelector('.closing'), spyCur = '__init__';
   function spy(){
