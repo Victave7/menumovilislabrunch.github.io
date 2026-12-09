@@ -674,6 +674,35 @@ video.card-media {
   border-radius: 20px;
 }
 
+/* ── TOP DE TEMPORADA: Ice Cream Brûlée (cabecera de Cafés & bebidas) ── */
+.season-star {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 90% -10%, rgba(200,50,63,0.45), transparent 60%),
+    linear-gradient(135deg, #14472F 0%, #0F2E20 55%, #0A2016 100%);
+  border-radius: 18px;
+  margin-bottom: 18px;
+  box-shadow: 0 8px 26px rgba(10,32,22,0.4);
+  animation: pumpkin-glow 4.5s ease-in-out infinite;
+}
+.season-star-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #0F2E20;
+}
+.season-star-body { position: relative; padding: 14px 16px 16px; }
+.season-star .item-opt-row { margin: 2px 0 12px; }
+.season-star .opt-chip {
+  background: rgba(255,255,255,0.14);
+  border-color: rgba(255,255,255,0.35);
+  color: #fff;
+}
+.season-star .opt-chip b { font-weight: 700; color: #FFD9DD; }
+@media (prefers-reduced-motion: reduce) { .season-star { animation: none; } }
+
 /* ── TARJETA PUMPKIN SPICE (edición Navidad) ── */
 .card-pumpkin {
   position: relative;
@@ -3201,6 +3230,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2 class="sec-title" data-en="Coffee &amp; Drinks" data-fr="Cafés &amp; Boissons">Cafés &amp; bebidas</h2>
     </div>
 
+    <div class="season-star">
+      <img class="season-star-img" src="fotos/ice-cream-brulee.png" width="800" height="600" loading="lazy" decoding="async" alt="Ice Cream Brûlée — espresso Kilimanjaro, bebida de temporada" onerror="this.remove()">
+      <div class="season-star-body">
+        <span class="month-banner-eyebrow">🎄 <span data-en="Top of the season" data-fr="Star de la saison">Top de temporada</span></span>
+        <h3 class="month-banner-name">Ice Cream Brûlée</h3>
+        <p class="month-banner-desc" data-en="Espresso Kilimanjaro. Choose your coffee base." data-fr="Espresso Kilimanjaro. Choisissez votre base de café.">Espresso Kilimanjaro. Elige tu base de café.</p>
+        <div class="item-opt-row">
+          <span class="opt-chip">☕ <span data-en="Nicaragua + Brazil" data-fr="Nicaragua + Brésil">Nicaragua + Brasil</span> <b>+0,10€</b></span>
+          <span class="opt-chip">🌱 <span data-en="Organic Peru" data-fr="Pérou bio">Perú ecológico</span> <b>+0,20€</b></span>
+        </div>
+        <div class="month-banner-row"><span class="month-banner-price">5,00€</span></div>
+      </div>
+    </div>
+
     <p class="group-label" data-en="Classic coffees" data-fr="Cafés classiques">Cafés clásicos</p>
     <div class="grid2">
       <div class="mini-card"><span class="mini-name">Espresso</span><span class="mini-price">1,60€</span></div>
@@ -5406,6 +5449,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                       "@type": "MenuItem",
                       "name": "Ice Latte Pumpkin Spice",
                       "description": "Latte helado con espresso, sirope pumpkin spice y leche fría sobre hielo, con un toque de canela. Edición de temporada de otoño.",
+                      "offers": {
+                        "@type": "Offer",
+                        "price": "5.00",
+                        "priceCurrency": "EUR"
+                      }
+                    },
+                    {
+                      "@type": "MenuItem",
+                      "name": "Ice Cream Brûlée",
+                      "description": "Espresso Kilimanjaro. Base de café a elegir: Nicaragua + Brasil (+0,10€) o Perú ecológico (+0,20€). Edición de temporada de Navidad.",
                       "offers": {
                         "@type": "Offer",
                         "price": "5.00",
