@@ -656,7 +656,7 @@ video.card-media {
   font-weight: 300;
   line-height: 1.5;
   margin-bottom: 10px;
-  max-width: 32ch;
+  max-width: none;
 }
 .month-banner-row {
   position: relative;
@@ -729,6 +729,10 @@ video.card-media {
 .card-pumpkin .item-name { color: #fff; }
 .card-pumpkin .item-price { color: #fff; }
 .card-pumpkin .item-desc { color: #F6DCDF; }
+/* Etiquetas de Temporada que llevan a su categoría */
+.badge-link{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.badge-link::after{content:" ›";opacity:.8}
+.badge-link:hover,.badge-link:focus-visible{filter:brightness(1.12);outline:none}
 .badge-pumpkin {
   background: linear-gradient(135deg, #2F8F5F 0%, #14472F 100%);
   color: #fff;
@@ -2962,7 +2966,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <div class="card card-pumpkin">
-      <span class="badge badge-pumpkin">🍵 <span data-en="Matcha" data-fr="Matcha">Matcha</span></span>
+      <span class="badge badge-new">🆕 <span data-en="New" data-fr="Nouveau">NUEVO</span></span>
+      <div class="card-row">
+        <p class="item-name">Ice Cream Brûlée</p>
+        <p class="item-price">5,50€</p>
+      </div>
+      <p class="item-desc" data-en="Crème brûlée coffee: espresso Kilimanjaro. Choose your coffee base. Limited Christmas edition." data-fr="Café crème brûlée : espresso Kilimanjaro. Choisissez votre base de café. Édition limitée de Noël.">Café crème brûlée: espresso Kilimanjaro. Elige tu base de café. Edición limitada de Navidad.</p>
+      <div class="item-opt-row">
+        <span class="opt-chip">☕ <span data-en="Nicaragua + Brazil" data-fr="Nicaragua + Brésil">Nicaragua + Brasil</span> <b>+0,10€</b></span>
+        <span class="opt-chip">🌱 <span data-en="Organic Peru" data-fr="Pérou bio">Perú ecológico</span> <b>+0,20€</b></span>
+      </div>
+    </div>
+
+    <div class="card card-pumpkin">
+      <span class="badge badge-pumpkin badge-link" role="link" tabindex="0" data-goto="matcha">🍵 <span data-en="Matcha" data-fr="Matcha">Matcha</span></span>
       <div class="card-row">
         <p class="item-name">Matcha Pumpkin Spice</p>
         <p class="item-price">6,00€</p>
@@ -2971,16 +2988,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <div class="card card-pumpkin">
-      <span class="badge badge-pumpkin">🍵 <span data-en="Matcha" data-fr="Matcha">Matcha</span></span>
+      <span class="badge badge-pumpkin badge-link" role="link" tabindex="0" data-goto="matcha">🍵 <span data-en="Matcha" data-fr="Matcha">Matcha</span></span>
       <div class="card-row">
         <p class="item-name" data-en="Crème Brûlée Matcha" data-fr="Matcha Crème Brûlée">Matcha Crème Brûlée</p>
         <p class="item-price">6,00€</p>
       </div>
-      <p class="item-desc" data-en="Ceremonial matcha with creamy crème brûlée flavor and a caramelized touch. Limited Christmas edition." data-fr="Matcha cérémoniel au goût onctueux de crème brûlée et une touche caramélisée. Édition limitée de Noël.">Matcha ceremonial con sabor cremoso a crème brûlée y un toque caramelizado. Edición limitada de Navidad.</p>
+
+    <div class="card card-pumpkin">
+      <span class="badge badge-pumpkin badge-link" role="link" tabindex="0" data-goto="cafe">☕ <span data-en="Coffee" data-fr="Café">Café</span></span>
+      <div class="card-row">
+        <p class="item-name" data-en="Salted Caramel Latte" data-fr="Latte Caramel Salé">Salted Caramel Latte</p>
+        <p class="item-price">5,00€</p>
+      </div>
+      <p class="item-desc" data-en="Espresso with salted caramel syrup and steamed milk." data-fr="Espresso au sirop de caramel salé et lait vaporisé.">Espresso con sirope de caramelo salado y leche vaporizada.</p>
+    </div>
+      <p class="item-desc" data-en="Ceremonial matcha with vanilla cream and a touch of toasted caramel, like a crème brûlée in a cup. Limited Christmas edition." data-fr="Matcha cérémoniel à la crème vanillée et une touche de caramel toasté, comme une crème brûlée dans une tasse. Édition limitée de Noël.">Matcha ceremonial con crema de vainilla y un toque de caramelo tostado, como una crème brûlée en taza. Edición limitada de Navidad.</p>
     </div>
 
     <div class="card card-pumpkin">
-      <span class="badge badge-pumpkin">🔮 Ube</span>
+      <span class="badge badge-pumpkin badge-link" role="link" tabindex="0" data-goto="ube">🔮 Ube</span>
       <div class="card-row">
         <p class="item-name">Pumpkin Spice Ube</p>
         <p class="item-price">6,00€</p>
@@ -2989,7 +3015,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <div class="card card-pumpkin">
-      <span class="badge badge-pumpkin">☕ <span data-en="Coffee" data-fr="Café">Café</span></span>
+      <span class="badge badge-pumpkin badge-link" role="link" tabindex="0" data-goto="cafe">☕ <span data-en="Coffee" data-fr="Café">Café</span></span>
       <div class="card-row">
         <p class="item-name" data-en="Pumpkin Spice Latte" data-fr="Latte Pumpkin Spice">Pumpkin Spice Latte</p>
         <p class="item-price">4,80€</p>
@@ -2998,11 +3024,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <div class="card card-pumpkin">
-      <span class="badge badge-pumpkin">🧊 <span data-en="Iced" data-fr="Glacé">Frappé</span></span>
+      <span class="badge badge-pumpkin badge-link" role="link" tabindex="0" data-goto="cafe">🧊 <span data-en="Iced" data-fr="Glacé">Frappé</span></span>
       <div class="card-row">
         <p class="item-name" data-en="Pumpkin Spice Frappé" data-fr="Frappé Pumpkin Spice">Pumpkin Spice Frappé</p>
         <p class="item-price">5,90€</p>
       </div>
+      <p class="item-desc" data-en="Iced and blended version of our pumpkin spice, topped with cinnamon." data-fr="Version glacée et mixée de notre pumpkin spice, saupoudrée de cannelle.">Versión helada y batida de nuestro pumpkin spice, coronada con canela.</p>
+    </div>
     <div class="card card-pumpkin">
       <span class="badge badge-pumpkin">🎄 <span data-en="Seasonal" data-fr="De saison">De temporada</span></span>
       <div class="card-row">
@@ -3010,21 +3038,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="item-price">5,00€</p>
       </div>
       <p class="item-desc" data-en="Iced latte with espresso, pumpkin spice syrup and cold milk over ice, with a hint of cinnamon." data-fr="Latte glacé : espresso, sirop pumpkin spice et lait froid sur glaçons, avec une touche de cannelle.">Latte helado con espresso, sirope pumpkin spice y leche fría sobre hielo, con un toque de canela.</p>
-    </div>
-      <p class="item-desc" data-en="Iced and blended version of our pumpkin spice, topped with cinnamon." data-fr="Version glacée et mixée de notre pumpkin spice, saupoudrée de cannelle.">Versión helada y batida de nuestro pumpkin spice, coronada con canela.</p>
-    </div>
-
-    <div class="card card-pumpkin">
-      <span class="badge badge-pumpkin">☕ <span data-en="Coffee" data-fr="Café">Café</span></span>
-      <div class="card-row">
-        <p class="item-name">Ice Cream Brûlée</p>
-        <p class="item-price">5,00€</p>
-      </div>
-      <p class="item-desc" data-en="Crème brûlée coffee: espresso Kilimanjaro. Choose your coffee base. Limited Christmas edition." data-fr="Café crème brûlée : espresso Kilimanjaro. Choisissez votre base de café. Édition limitée de Noël.">Café crème brûlée: espresso Kilimanjaro. Elige tu base de café. Edición limitada de Navidad.</p>
-      <div class="item-opt-row">
-        <span class="opt-chip">☕ <span data-en="Nicaragua + Brazil" data-fr="Nicaragua + Brésil">Nicaragua + Brasil</span> <b>+0,10€</b></span>
-        <span class="opt-chip">🌱 <span data-en="Organic Peru" data-fr="Pérou bio">Perú ecológico</span> <b>+0,20€</b></span>
-      </div>
     </div>
 
     <div class="ctx-note i18n-html" data-en-html="🌿 <b>Plant-based milk available</b> — +€0.50 on any drink. 🧁 Crown it with a <b>cinnamon cold foam</b> from €0.90." data-fr-html="🌿 <b>Lait végétal disponible</b> — +0,50€ sur toute boisson. 🧁 Couronnez-le d'une <b>cold foam cannelle</b> dès 0,90€.">🌿 <b>Leche vegetal disponible</b> &mdash; +0,50€ en cualquier bebida. 🧁 Corónalo con una <b>cold foam de canela</b> desde 0,90€.</div>
@@ -3039,8 +3052,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <div class="month-banner">
       <span class="month-banner-eyebrow">🎄 <span data-en="Drink of the month" data-fr="Boisson du mois">Bebida del mes</span></span>
-      <h3 class="month-banner-name">Matcha Pumpkin Spice</h3>
-      <p class="month-banner-desc" data-en="Ceremonial matcha meets warm Christmas spice. Limited edition." data-fr="Matcha cérémoniel et épices de Noël chaleureuses. Édition limitée.">Matcha ceremonial con especias cálidas de Navidad. Edición limitada.</p>
+      <h3 class="month-banner-name" data-en="Crème Brûlée Matcha" data-fr="Matcha Crème Brûlée">Matcha Crème Brûlée</h3>
+      <p class="month-banner-desc" data-en="Ceremonial matcha with vanilla cream and a touch of toasted caramel, like a crème brûlée in a cup. Limited Christmas edition." data-fr="Matcha cérémoniel à la crème vanillée et une touche de caramel toasté, comme une crème brûlée dans une tasse. Édition limitée de Noël.">Matcha ceremonial con crema de vainilla y un toque de caramelo tostado, como una crème brûlée en taza. Edición limitada de Navidad.</p>
       <div class="month-banner-row">
         <span class="month-banner-price">6,00€</span>
       </div>
@@ -3049,10 +3062,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="card card-pumpkin">
       <span class="badge badge-pumpkin">🎄 <span data-en="Seasonal" data-fr="De saison">De temporada</span></span>
       <div class="card-row">
-        <p class="item-name" data-en="Crème Brûlée Matcha" data-fr="Matcha Crème Brûlée">Matcha Crème Brûlée</p>
+        <p class="item-name">Matcha Pumpkin Spice</p>
         <p class="item-price">6,00€</p>
       </div>
-      <p class="item-desc" data-en="Ceremonial matcha with creamy crème brûlée flavor and a caramelized touch. Limited Christmas edition." data-fr="Matcha cérémoniel au goût onctueux de crème brûlée et une touche caramélisée. Édition limitée de Noël.">Matcha ceremonial con sabor cremoso a crème brûlée y un toque caramelizado. Edición limitada de Navidad.</p>
+      <p class="item-desc" data-en="Ceremonial matcha meets warm Christmas spice. Limited edition." data-fr="Matcha cérémoniel et épices de Noël chaleureuses. Édition limitée.">Matcha ceremonial con especias cálidas de Navidad. Edición limitada.</p>
     </div>
 
     <div class="card card-mat">
@@ -3271,7 +3284,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="opt-chip">☕ <span data-en="Nicaragua + Brazil" data-fr="Nicaragua + Brésil">Nicaragua + Brasil</span> <b>+0,10€</b></span>
           <span class="opt-chip">🌱 <span data-en="Organic Peru" data-fr="Pérou bio">Perú ecológico</span> <b>+0,20€</b></span>
         </div>
-        <div class="month-banner-row"><span class="month-banner-price">5,00€</span></div>
+        <div class="month-banner-row"><span class="month-banner-price">5,50€</span></div>
       </div>
     </div>
 
@@ -3328,15 +3341,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="item-name" data-en="Pumpkin Spice Frappé" data-fr="Frappé Pumpkin Spice">Pumpkin Spice Frappé</p>
         <p class="item-price">5,90€</p>
       </div>
+      <p class="item-desc" data-en="Iced and blended version of our pumpkin spice, topped with cinnamon." data-fr="Version glacée et mixée de notre pumpkin spice, saupoudrée de cannelle.">Versión helada y batida de nuestro pumpkin spice, coronada con canela.</p>
+    </div>
     <div class="card card-pumpkin">
       <span class="badge badge-pumpkin">🧊 <span data-en="Iced" data-fr="Glacé">Helado</span></span>
       <div class="card-row">
         <p class="item-name" data-en="Ice Latte Pumpkin Spice" data-fr="Ice Latte Pumpkin Spice">Ice Latte Pumpkin Spice</p>
         <p class="item-price">5,00€</p>
       </div>
-      <p class="item-desc" data-en="Iced latte with espresso, pumpkin spice syrup and cold milk over ice, with a hint of cinnamon." data-fr="Latte glacé : espresso, sirop pumpkin spice et lait froid sur glaçons, avec une touche de cannelle.">Latte helado con espresso, sirope pumpkin spice y leche fría sobre hielo, con un toque de canela.</p>
+    <div class="card card-pumpkin">
+      <span class="badge badge-pumpkin">🎄 <span data-en="Seasonal" data-fr="De saison">De temporada</span></span>
+      <div class="card-row">
+        <p class="item-name" data-en="Salted Caramel Latte" data-fr="Latte Caramel Salé">Salted Caramel Latte</p>
+        <p class="item-price">5,00€</p>
+      </div>
+      <p class="item-desc" data-en="Espresso with salted caramel syrup and steamed milk." data-fr="Espresso au sirop de caramel salé et lait vaporisé.">Espresso con sirope de caramelo salado y leche vaporizada.</p>
     </div>
-      <p class="item-desc" data-en="Iced and blended version of our pumpkin spice, topped with cinnamon." data-fr="Version glacée et mixée de notre pumpkin spice, saupoudrée de cannelle.">Versión helada y batida de nuestro pumpkin spice, coronada con canela.</p>
+      <p class="item-desc" data-en="Iced latte with espresso, pumpkin spice syrup and cold milk over ice, with a hint of cinnamon." data-fr="Latte glacé : espresso, sirop pumpkin spice et lait froid sur glaçons, avec une touche de cannelle.">Latte helado con espresso, sirope pumpkin spice y leche fría sobre hielo, con un toque de canela.</p>
     </div>
     <div class="card">
       <span class="badge badge-sig" data-en="Special" data-fr="Spécial">Especial</span>
@@ -5165,7 +5186,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 {
                   "@type": "MenuItem",
                   "name": "Matcha Crème Brûlée",
-                  "description": "Matcha ceremonial con sabor cremoso a crème brûlée (creme brulee) y un toque caramelizado. Edición limitada. Edición de temporada de Navidad.",
+                  "description": "Matcha ceremonial con crema de vainilla y un toque de caramelo tostado, como una crème brûlée (creme brulee) en taza. Edición limitada. Edición de temporada de Navidad.",
                   "offers": {
                     "@type": "Offer",
                     "price": "6.00",
@@ -5498,11 +5519,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     },
                     {
                       "@type": "MenuItem",
+                      "name": "Salted Caramel Latte",
+                      "description": "Espresso con sirope de caramelo salado y leche vaporizada. Edición de temporada de Navidad.",
+                      "offers": {
+                        "@type": "Offer",
+                        "price": "5.00",
+                        "priceCurrency": "EUR"
+                      }
+                    },
+                    {
+                      "@type": "MenuItem",
                       "name": "Ice Cream Brûlée",
                       "description": "Café de temporada con sabor a crème brûlée (creme brulee) y helado: espresso Kilimanjaro. Base de café a elegir: Nicaragua + Brasil (+0,10€) o Perú ecológico (+0,20€). Edición de temporada de Navidad.",
                       "offers": {
                         "@type": "Offer",
-                        "price": "5.00",
+                        "price": "5.50",
                         "priceCurrency": "EUR"
                       }
                     },
@@ -6458,6 +6489,21 @@ function showSub(pageId, btn, cat) {
   state.subs[cat] = pageId;
   showPage(pageId);
 }
+
+// Etiquetas de Temporada (Matcha, Ube, Café…) → llevan a su categoría
+function goToCategory(pageId) {
+  const btn = document.querySelector('#subnav-beber .sub-tab[data-page="' + pageId + '"]');
+  if (btn) { showSub(pageId, btn, 'beber'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+}
+document.addEventListener('click', function (e) {
+  const b = e.target.closest('.badge-link');
+  if (b) goToCategory(b.dataset.goto);
+});
+document.addEventListener('keydown', function (e) {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('badge-link')) {
+    e.preventDefault(); goToCategory(e.target.dataset.goto);
+  }
+});
 
 function toggleFoam(btn) {
   const expanded = btn.getAttribute('aria-expanded') === 'true';
