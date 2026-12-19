@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#101510">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>ISLA After Dark | Escaparate TV</title>
 <style>
 *{box-sizing:border-box}
@@ -91,9 +94,9 @@ h1 span{display:block;color:#f0c484;font-style:italic}
   {type:'type',kicker:'AFTER DARK',title:['Tapeo, cenas','y cócteles'],detail:'Tu noche empieza en ISLA',seconds:3},
   {type:'squared food-portrait photo',kicker:'TAPEO',title:['Nachos','Pulled Isla'],detail:'Para compartir',seconds:4.5,media:'fotos/nachos.webp',size:[1536,1024],crop:[268,0,1000,1024]},
   {type:'squared food-portrait photo',kicker:'TAPEO',title:['Provolone','fundido'],detail:'Para compartir',seconds:4.5,media:'fotos/provolone.webp',size:[1122,1402]},
-  {type:'motion photo',kicker:'CENAS',title:['Brioches','gourmet'],detail:'Pulled Porky',seconds:6,video:'fotos/pulled.mp4',size:[768,1024],bounds:[30,85]},
-  {type:'motion photo',kicker:'CENAS',title:['Brioches','gourmet'],detail:'Revuelto Isla',seconds:6,video:'fotos/revueltobrioche.mp4',size:[768,1024],bounds:[30,85]},
-  {type:'motion photo',kicker:'TAPEO & CENAS',title:['Serranito','Isla'],detail:'Para compartir',seconds:6,video:'fotos/serranitoisla.mp4',size:[768,960],bounds:[30,85]},
+  {type:'motion photo',kicker:'CENAS',title:['Brioches','gourmet'],detail:'Pulled Porky',seconds:6,video:'Videos/pulled.mp4',size:[768,1024],bounds:[30,85]},
+  {type:'motion photo',kicker:'CENAS',title:['Brioches','gourmet'],detail:'Revuelto Isla',seconds:6,video:'Videos/revueltobrioche.mp4',size:[768,1024],bounds:[30,85]},
+  {type:'motion photo',kicker:'TAPEO & CENAS',title:['Serranito','Isla'],detail:'Para compartir',seconds:6,video:'Videos/serranitoisla.mp4',size:[768,960],bounds:[30,85]},
   {type:'portrait photo',kicker:'COCTELERÍA',title:['Cócteles','de autor'],seconds:4.5,media:'fotos/donjuliopump.webp',size:[1365,2048],crop:[95,460,1165,1390],bounds:[31,91]},
   {type:'portrait photo',kicker:'COCTELERÍA',title:['Cócteles','de autor'],seconds:4.5,media:'fotos/chaipump1.webp',size:[1365,2048],crop:[20,720,1100,1320],bounds:[31,91]},
   {type:'squared photo',kicker:'COCTELERÍA',title:['Cócteles','de autor'],detail:'ISLA After Dark',seconds:4.5,media:'fotos/oldpump.webp',size:[1024,1024]},
@@ -134,6 +137,39 @@ h1 span{display:block;color:#f0c484;font-style:italic}
   return out;
  }
 
+ /* Vídeos: primero el MP4 incrustado en este mismo HTML (no depende de carpetas),
+    después: misma carpeta que el index, Videos/, videos/ y la copia pública. */
+ function videoCandidates(p){
+  var b=p.replace(/^.*\//,'');
+  return ['fotos/'+b,'Fotos/'+b,b,'Videos/'+b,'videos/'+b,PUBLIC_BASE+'fotos/'+b,PUBLIC_BASE+'Videos/'+b,PUBLIC_BASE+b,'embed:'+b];
+ }
+ var blobCache={};
+ function embeddedUrl(name){
+  if(blobCache[name])return blobCache[name];
+  var b64=window.ISLA_VIDEOS&&window.ISLA_VIDEOS[name];if(!b64)return null;
+  try{
+   var bin=atob(b64),n=bin.length,arr=new Uint8Array(n);
+   for(var i=0;i<n;i++)arr[i]=bin.charCodeAt(i);
+   return(blobCache[name]=URL.createObjectURL(new Blob([arr],{type:'video/mp4'})));
+  }catch(e){return null;}
+ }
+ /* URL del candidato actual (saltando incrustados inexistentes) o null si se acabaron. */
+ function srcAt(j){
+  while(j.i<j.cands.length){
+   var c=j.cands[j.i];
+   if(c.indexOf('embed:')===0){var u=embeddedUrl(c.slice(6));if(u)return u;j.i++;continue;}
+   return c;
+  }
+  return null;
+ }
+ /* Diagnóstico opcional: añade ?debug=1 a la URL para ver en pantalla qué está pasando. */
+ var DEBUG=/(?:[?&])debug=1(?:&|$)/.test(query),dbg=null;
+ function log(m){
+  if(!DEBUG)return;
+  if(!dbg){dbg=document.createElement('pre');dbg.style.cssText='position:fixed;left:0;top:0;z-index:99999;margin:0;padding:6px;background:rgba(0,0,0,.85);color:#0f0;font:14px monospace;max-width:100vw;white-space:pre-wrap;pointer-events:none';document.body.appendChild(dbg);}
+  dbg.textContent=(m+'\n'+dbg.textContent).slice(0,1100);
+ }
+
  /* Caja del producto: proporción exacta del archivo, centrada en la zona libre de texto. */
  function fitMedia(container,cfg){
   var box=cfg.crop||[0,0,cfg.size[0],cfg.size[1]],bounds=cfg.bounds||[31,84];
@@ -154,7 +190,7 @@ h1 span{display:block;color:#f0c484;font-style:italic}
  }
 
  /* ---------- FOTOS ---------- */
- function loadAsset(container,path,cfg){
+ function loadAsset(container,path,cfg,onFail){
   if(!path)return;
   var cands=candidates(path),n=0;
   var asset=make('img','asset');
@@ -173,7 +209,7 @@ h1 span{display:block;color:#f0c484;font-style:italic}
   asset.addEventListener('error',function(){
    if(asset.parentNode!==container)return;
    n++;
-   if(n<cands.length){asset.src=cands[n];}else{container.removeChild(asset);}
+   if(n<cands.length){asset.src=cands[n];}else{container.removeChild(asset);if(onFail)onFail();}
   });
   container.appendChild(asset);asset.src=cands[0];
   if(asset.complete&&asset.naturalWidth){adjust();asset.classList.add('ready');}
@@ -183,7 +219,7 @@ h1 span{display:block;color:#f0c484;font-style:italic}
  var vid=document.createElement('video');
  vid.muted=true;vid.defaultMuted=true;vid.loop=true;vid.autoplay=true;vid.playsInline=true;vid.preload='auto';
  vid.setAttribute('muted','');vid.setAttribute('playsinline','');vid.setAttribute('webkit-playsinline','');
- var PARK='position:fixed;left:0;top:0;width:4px;height:4px;opacity:.02;pointer-events:none;z-index:-1';
+ var PARK='position:fixed;left:0;top:0;width:64px;height:64px;opacity:1;pointer-events:none;z-index:-1';
  var LIVE='position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;opacity:1;transition:none;pointer-events:none;display:block';
  vid.style.cssText=PARK;
  document.body.appendChild(vid);
@@ -201,16 +237,51 @@ h1 span{display:block;color:#f0c484;font-style:italic}
   parkVideo();
   try{vid.pause();vid.removeAttribute('src');vid.load();}catch(e){}
  }
- function jobFail(j){
-  if(!j||j.dead||j.first)return;
-  j.dead=true;clearTimeout(j.timer);
-  /* El vídeo no se pudo cargar: se salta la escena (con una pausa mínima para no parpadear). */
-  setTimeout(function(){if(current===j.index&&job===j)advance();},1200);
+ /* Si el vídeo no funciona en este equipo, se usa un WebP animado del mismo nombre
+    (fotos/pulled.webp, etc.). Si tampoco existe, se salta la escena. */
+ var brokenUntil=/(?:[?&])video=webp(?:&|$)/.test(query)?Infinity:0;
+ function videoBroken(){return Date.now()<brokenUntil;}
+ function skipScene(j){setTimeout(function(){if(current===j.index)advance();},300);}
+ function useFallback(j,onFail){
+  clearTimeout(j.timer);
+  j.dead=true;
+  if(j.canvas&&j.canvas.parentNode)j.canvas.parentNode.removeChild(j.canvas);
+  j.canvas=null;j.ctx=null;
+  parkVideo();try{vid.pause();}catch(e){}
+  var base=j.cfg.video.replace(/^.*\//,'').replace(/\.mp4$/i,'.webp');
+  log('Respaldo WebP: fotos/'+base);
+  loadAsset(j.container,'fotos/'+base,{size:j.cfg.size,bounds:j.cfg.bounds},function(){log('WebP no encontrado');if(onFail)onFail(j);});
+  if(current===j.index)schedule();
+ }
+ function jobFail(j,markBroken){
+  if(!j||j.dead||j.first||j.fb)return;
+  j.fb=true;
+  if(markBroken)brokenUntil=Date.now()+30*60*1000;   /* 30 min sin reintentar vídeo en este equipo */
+  useFallback(j,skipScene);
  }
  function jobFirstFrame(j){
   j.first=true;clearTimeout(j.timer);
   if(j.canvas)j.canvas.classList.add('ready');
+  log('Primer fotograma OK ('+vid.videoWidth+'x'+vid.videoHeight+')');
   if(current===j.index)schedule();   /* el reloj de la escena arranca con el primer fotograma */
+  if(!NATIVE&&j.ctx)setTimeout(function(){checkBlack(j);},2500);
+ }
+ /* Si el canvas sale totalmente negro (algunos navegadores de TV no dejan copiar el vídeo),
+    se cambia automáticamente a vídeo nativo. */
+ function checkBlack(j){
+  if(j.dead||NATIVE||!j.ctx||!j.canvas)return;
+  try{
+   var d=j.ctx.getImageData(0,0,j.canvas.width,j.canvas.height).data,sum=0;
+   for(var k=0;k<d.length;k+=4*997)sum+=d[k]+d[k+1]+d[k+2];
+   if(sum>0){log('Canvas OK');return;}
+  }catch(e){log('Canvas no legible (ok)');return;}
+  log('Canvas negro → WebP / nativo');
+  j.fb=true;brokenUntil=Date.now()+30*60*1000;
+  useFallback(j,function(){
+   /* sin WebP: último recurso, vídeo nativo */
+   NATIVE=true;j.dead=false;
+   vid.style.cssText=LIVE;j.container.appendChild(vid);playVid();
+  });
  }
  function paint(){
   var j=job;
@@ -240,14 +311,17 @@ h1 span{display:block;color:#f0c484;font-style:italic}
  vid.addEventListener('loadeddata',playVid);
  vid.addEventListener('error',function(){
   var j=job;if(!j||j.dead||j.first)return;
+  log('Error vídeo (código '+(vid.error?vid.error.code:'?')+') en candidato '+j.i);
   j.i++;
-  if(j.i<j.cands.length){vid.src=j.cands[j.i];playVid();}
+  var nx=srcAt(j);
+  if(nx!==null){vid.src=nx;playVid();}
   else jobFail(j);
  });
 
  function loadVideo(layer,container,cfg,index){
-  var j={index:index,cfg:cfg,container:container,cands:candidates(cfg.video),i:0,dead:false,first:false,sized:false,lastT:-1,canvas:null,ctx:null,timer:null};
+  var j={index:index,cfg:cfg,container:container,cands:videoCandidates(cfg.video),i:0,dead:false,first:false,sized:false,lastT:-1,canvas:null,ctx:null,timer:null};
   job=j;layer._job=j;
+  if(videoBroken()){log('Vídeo desactivado en este equipo → WebP');j.fb=true;useFallback(j,skipScene);return;}
   if(NATIVE){
    vid.style.cssText=LIVE;container.appendChild(vid);
   }else{
@@ -256,8 +330,11 @@ h1 span{display:block;color:#f0c484;font-style:italic}
    cv.setAttribute('aria-hidden','true');
    container.appendChild(cv);j.canvas=cv;
   }
-  j.timer=setTimeout(function(){jobFail(j);},12000);   /* si en 12 s no hay imagen, se salta */
-  vid.src=j.cands[0];playVid();
+  j.timer=setTimeout(function(){log('Sin imagen en 4,5 s');jobFail(j,true);},4500);   /* sin fotogramas → respaldo */
+  var first=srcAt(j);
+  if(first===null){jobFail(j);return;}
+  log('Escena '+index+' · modo '+(NATIVE?'nativo':'canvas')+' · '+(j.cands[j.i].indexOf('embed:')===0?'incrustado':first));
+  vid.src=first;playVid();
   if(!painting){painting=true;raf(paint);}
  }
  function stopLayer(layer){
@@ -314,11 +391,34 @@ h1 span{display:block;color:#f0c484;font-style:italic}
   layers[front].classList.add('active');layers[front].setAttribute('aria-hidden','false');
   preload(nextIndex());schedule();
  }
- function fullscreen(){
-  if(document.fullscreenElement||document.webkitFullscreenElement)return;
-  var target=document.documentElement,method=target.requestFullscreen||target.webkitRequestFullscreen;
-  if(method){try{var p=method.call(target);if(p&&p.catch)p.catch(function(){});}catch(e){}}
+ /* ---- Pantalla completa ----
+    Los navegadores solo la permiten tras una pulsación (OK del mando, clic o toque).
+    Se intenta en CADA pulsación hasta que lo consigue. Si tras 4 intentos el navegador de la TV
+    no la concede, deja de insistir (en ese caso usa el menú del navegador o un navegador kiosco). */
+ function isFs(){return !!(document.fullscreenElement||document.webkitFullscreenElement||document.webkitCurrentFullScreenElement||document.mozFullScreenElement||document.msFullscreenElement);}
+ var fsTries=0,fsGaveUp=false,fsLast=0;
+ function reqFs(el){
+  var m=el.requestFullscreen||el.webkitRequestFullscreen||el.webkitRequestFullScreen||el.mozRequestFullScreen||el.msRequestFullscreen;
+  if(!m)return false;
+  try{var p=m.call(el,{navigationUI:'hide'});if(p&&p.catch)p.catch(function(){});return true;}catch(e){}
+  try{var q=m.call(el);if(q&&q.catch)q.catch(function(){});return true;}catch(e2){}
+  return false;
  }
+ function fullscreen(){
+  if(isFs()||fsGaveUp)return;
+  var now=Date.now();if(now-fsLast<500)return;fsLast=now;
+  var ok=reqFs(document.documentElement)||reqFs(root);
+  setTimeout(function(){
+   if(isFs()){fsTries=0;}
+   else{fsTries++;if(!ok||fsTries>=4)fsGaveUp=true;}
+   if(window.ISLA_updateBadge)window.ISLA_updateBadge();
+  },700);
+ }
+ window.ISLA_fullscreen=fullscreen;
+ window.ISLA_needFs=function(){return !isFs()&&!fsGaveUp;};
+ ['fullscreenchange','webkitfullscreenchange','mozfullscreenchange','MSFullscreenChange'].forEach(function(ev){
+  document.addEventListener(ev,function(){if(isFs()){fsTries=0;fsGaveUp=false;}if(window.ISLA_updateBadge)window.ISLA_updateBadge();});
+ });
  function keepAwake(){if(window.ISLAKeepAwake)window.ISLAKeepAwake();}
  document.addEventListener('keydown',function(e){
   var k=e.key||'',code=e.keyCode;
@@ -326,7 +426,10 @@ h1 span{display:block;color:#f0c484;font-style:italic}
   if(k==='f'||k==='F'){fullscreen();return;}
   if(/^Arrow/.test(k)||(code>=37&&code<=40)){rotate.focus();arm();e.preventDefault();}
  });
- document.addEventListener('click',function(){fullscreen();keepAwake();});
+ /* Cualquier pulsación del mando intenta pantalla completa (hasta conseguirlo) y mantiene la pantalla despierta. */
+ ['keydown','keyup','click','mouseup','pointerup','touchend'].forEach(function(ev){
+  document.addEventListener(ev,function(){fullscreen();keepAwake();},true);
+ });
  document.addEventListener('visibilitychange',function(){if(!document.hidden){keepAwake();if(job&&!job.dead)playVid();}});
  function safeReload(){
   if(location.protocol==='file:'){location.reload();return;}
@@ -385,6 +488,16 @@ h1 span{display:block;color:#f0c484;font-style:italic}
  document.body.appendChild(a);
 
  function showBadge(on){if(badge)badge.classList.toggle('visible',!!on);}
+ /* Un solo aviso pequeño: indica qué falta por activar y desaparece cuando está todo listo. */
+ function refreshBadge(){
+  var need=[];
+  if(!playing)need.push('sonido');
+  if(window.ISLA_needFs&&window.ISLA_needFs())need.push('pantalla completa');
+  if(!need.length){showBadge(false);return;}
+  if(badge)badge.textContent='▶ Pulsa OK para activar '+need.join(' y ');
+  showBadge(true);
+ }
+ window.ISLA_updateBadge=refreshBadge;
  function session(){
   if(!('mediaSession' in navigator))return;
   try{
@@ -397,8 +510,8 @@ h1 span{display:block;color:#f0c484;font-style:italic}
   pendingWake=true;
   try{navigator.wakeLock.request('screen').then(function(w){pendingWake=false;wake=w;w.addEventListener('release',function(){wake=null;});},function(){pendingWake=false;});}catch(e){pendingWake=false;}
  }
- function onPlaying(){playing=true;showBadge(false);session();lock();}
- function onBlocked(){playing=false;if(!activated||!document.hidden)showBadge(true);}
+ function onPlaying(){playing=true;refreshBadge();session();lock();}
+ function onBlocked(){playing=false;refreshBadge();}
  function play(){
   try{
    var p=a.play();
@@ -409,13 +522,6 @@ h1 span{display:block;color:#f0c484;font-style:italic}
   activated=true;
   if(a.paused)play();
   lock();
-  try{
-   var el=document.documentElement;
-   if(!document.fullscreenElement&&!document.webkitFullscreenElement){
-    var f=el.requestFullscreen||el.webkitRequestFullscreen;
-    if(f){var p=f.call(el);if(p&&p.catch)p.catch(function(){});}
-   }
-  }catch(e){}
  }
  /* Cualquier pulsación del mando (OK, flechas…) activa el sonido; no hace falta ningún cuadro modal. */
  ['keydown','click','touchstart','mousedown','pointerdown'].forEach(function(ev){
@@ -423,14 +529,15 @@ h1 span{display:block;color:#f0c484;font-style:italic}
  });
  a.addEventListener('playing',onPlaying);
  a.addEventListener('pause',function(){playing=false;if(!document.hidden)setTimeout(play,400);});
- a.addEventListener('error',function(){playing=false;showBadge(true);});
+ a.addEventListener('error',function(){playing=false;refreshBadge();});
 
  window.ISLAKeepAwake=function(){lock();if(a.paused&&!document.hidden)play();};
  document.addEventListener('visibilitychange',function(){if(!document.hidden){lock();play();}});
  window.addEventListener('pageshow',function(){window.ISLAKeepAwake();});
  setInterval(window.ISLAKeepAwake,5000);
  lock();play();
- setTimeout(function(){if(!playing)showBadge(true);},1500);
+ setTimeout(refreshBadge,1500);
+ setInterval(refreshBadge,2000);
 }());
 </script>
 </body>
