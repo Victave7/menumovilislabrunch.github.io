@@ -77,6 +77,7 @@ h1 span{display:block;color:#f0c484;font-style:italic}
  bounds = zona vertical en porcentajes reservada al producto. No se modifican los archivos.
  Giro: punto discreto en la esquina superior derecha. Selección/OK con mando.
  La preferencia se guarda en el navegador cuando está permitido.
+ Videos: MP4 original en canvas (fluido); ?webp=1 usa los WebP animados.
  Bucle continuo 24/7: video invisible anti-salvapantallas, vigilante de bloqueos y recarga limpia cada 3 h.
  URL opcional: ?giro=izquierda | ?giro=derecha | ?giro=ninguno
 */
@@ -87,9 +88,9 @@ h1 span{display:block;color:#f0c484;font-style:italic}
   {type:'type',kicker:'AFTER DARK',title:['Tapeo, cenas','y cócteles'],detail:'Tu noche empieza en ISLA',seconds:3},
   {type:'squared food-portrait photo',kicker:'TAPEO',title:['Nachos','Pulled Isla'],detail:'Para compartir',seconds:4.5,media:'fotos/nachos.webp',size:[1536,1024],crop:[268,0,1000,1024]},
   {type:'squared food-portrait photo',kicker:'TAPEO',title:['Provolone','fundido'],detail:'Para compartir',seconds:4.5,media:'fotos/provolone.webp',size:[1122,1402]},
-  {type:'motion photo',kicker:'CENAS',title:['Brioches','gourmet'],detail:'Pulled Porky',seconds:6,media:'videos/pulled-tv.webp',size:[768,1024],bounds:[30,85]},
-  {type:'motion photo',kicker:'CENAS',title:['Brioches','gourmet'],detail:'Revuelto Isla',seconds:6,media:'videos/revueltobrioche-tv.webp',size:[768,1024],bounds:[30,85]},
-  {type:'motion photo',kicker:'TAPEO & CENAS',title:['Serranito','Isla'],detail:'Para compartir',seconds:6,media:'videos/serranitoisla-tv.webp',size:[768,960],bounds:[30,85]},
+  {type:'motion photo',kicker:'CENAS',title:['Brioches','gourmet'],detail:'Pulled Porky',seconds:6,media:'videos/pulled-tv.webp',video:'videos/pulled.mp4',size:[768,1024],bounds:[30,85]},
+  {type:'motion photo',kicker:'CENAS',title:['Brioches','gourmet'],detail:'Revuelto Isla',seconds:6,media:'videos/revueltobrioche-tv.webp',video:'videos/revueltobrioche.mp4',size:[768,1024],bounds:[30,85]},
+  {type:'motion photo',kicker:'TAPEO & CENAS',title:['Serranito','Isla'],detail:'Para compartir',seconds:6,media:'videos/serranitoisla-tv.webp',video:'videos/serranitoisla.mp4',size:[768,960],bounds:[30,85]},
   {type:'portrait photo',kicker:'COCTELERÍA',title:['Cócteles','de autor'],seconds:4.5,media:'fotos/donjuliopump.webp',size:[1365,2048],crop:[95,460,1165,1390],bounds:[31,91]},
   {type:'portrait photo',kicker:'COCTELERÍA',title:['Cócteles','de autor'],seconds:4.5,media:'fotos/chaipump1.webp',size:[1365,2048],crop:[20,720,1100,1320],bounds:[31,91]},
   {type:'squared photo',kicker:'COCTELERÍA',title:['Cócteles','de autor'],detail:'ISLA After Dark',seconds:4.5,media:'fotos/oldpump.webp',size:[1024,1024]},
@@ -101,6 +102,7 @@ h1 span{display:block;color:#f0c484;font-style:italic}
  var root=document.getElementById('screen'),rotate=document.getElementById('rotate');
  var lastTick=Date.now(),boot=Date.now(),stalls=0,layers=[],current=0,front=0,timer=null,armedTimer=null,flip=false,lock=null,started=false;
  var query=window.location.search||'';
+ var USE_VIDEO=!/(?:[?&])webp=1(?:&|$)/.test(query);
  try{flip=localStorage.getItem('isla-tv-orientacion')==='izquierda';}catch(e){}
  if(/(?:[?&])giro=izquierda(?:&|$)/.test(query))flip=true;
  if(/(?:[?&])giro=derecha(?:&|$)/.test(query))flip=false;
@@ -179,11 +181,65 @@ h1 span{display:block;color:#f0c484;font-style:italic}
   container.appendChild(asset);asset.src=path;
   if(asset.complete&&asset.naturalWidth)ready();
  }
+ function stopLayer(layer){
+  if(layer&&layer._stop){var s=layer._stop;layer._stop=null;try{s();}catch(e){}}
+ }
+ /* Video MP4 (decodificado por hardware) pintado en un <canvas>: el canvas sí gira y se
+    recorta con el resto de la página, y la Fire TV lo mueve con fluidez. Si el MP4 falla
+    o no da imágenes en 6 s, se usa automáticamente el WebP de respaldo. */
+ function loadVideo(layer,container,cfg){
+  var v=preloaded[cfg.video];
+  if(v&&v.tagName==='VIDEO'){delete preloaded[cfg.video];}else{v=document.createElement('video');}
+  v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;
+  v.setAttribute('playsinline','');v.setAttribute('muted','');v.setAttribute('aria-hidden','true');
+  v.style.cssText='position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none';
+  var canvas=make('canvas','asset'),ctx=canvas.getContext('2d');
+  var dead=false,shown=false,raf=0,guard=0,last=-1,pubTried=false;
+  function stop(){
+   if(dead)return;dead=true;clearTimeout(guard);
+   if(raf)cancelAnimationFrame(raf);
+   try{v.pause();v.removeAttribute('src');v.load();}catch(e){}
+   if(v.parentNode)v.parentNode.removeChild(v);
+  }
+  layer._stop=stop;
+  function fallback(){
+   if(dead)return;stop();layer._stop=null;
+   if(canvas.parentNode)canvas.parentNode.removeChild(canvas);
+   loadAsset(container,cfg.media,cfg);
+  }
+  function onMeta(){
+   var vw=v.videoWidth,vh=v.videoHeight;if(!vw||!vh)return;
+   fitMedia(container,{size:[vw,vh],bounds:cfg.bounds});
+   var k=Math.min(1,720/vw);canvas.width=Math.round(vw*k);canvas.height=Math.round(vh*k);
+  }
+  function draw(){
+   if(dead)return;
+   if(v.readyState>=2&&v.currentTime!==last){
+    last=v.currentTime;
+    try{ctx.drawImage(v,0,0,canvas.width,canvas.height);}catch(e){}
+    if(!shown){shown=true;clearTimeout(guard);canvas.classList.add('ready');}
+   }
+   raf=requestAnimationFrame(draw);
+  }
+  function onError(){
+   if(!pubTried){pubTried=true;v.src=PUBLIC_BASE+cfg.video;var q=v.play();if(q&&q.catch)q.catch(function(){});return;}
+   fallback();
+  }
+  v.addEventListener('loadedmetadata',onMeta);
+  v.addEventListener('error',onError);
+  container.appendChild(canvas);container.appendChild(v);
+  if(!v.getAttribute('src'))v.src=cfg.video;
+  if(v.readyState>=1)onMeta();
+  if(v.error)setTimeout(onError,0);
+  var pl=v.play();if(pl&&pl.catch)pl.catch(function(){});
+  raf=requestAnimationFrame(draw);
+  guard=setTimeout(function(){if(!shown)fallback();},6000);
+ }
  function prepare(layer,index){
-  layer.innerHTML='';layer.className='scene '+scenes[index].type;
+  stopLayer(layer);layer.innerHTML='';layer.className='scene '+scenes[index].type;
   layer.setAttribute('aria-hidden','true');
   var cfg=scenes[index],media=make('div','media');
-  if(cfg.media){fitMedia(media,cfg);layer.appendChild(media);loadAsset(media,cfg.media,cfg);}
+  if(cfg.media){fitMedia(media,cfg);layer.appendChild(media);if(USE_VIDEO&&cfg.video)loadVideo(layer,media,cfg);else loadAsset(media,cfg.media,cfg);}
   layer.appendChild(make('div','shade'));layer.appendChild(make('div','frame'));
   var brand=make('div','brand','ISLA');
   brand.appendChild(make('small','','BRUNCH & BAR'));layer.appendChild(brand);
@@ -199,7 +255,13 @@ h1 span{display:block;color:#f0c484;font-style:italic}
     Así nunca hay dos WebP animados decodificándose a la vez. */
  var preloaded={};
  function preload(index){
-  var cfg=scenes[index];if(!cfg.media||preloaded[cfg.media])return;
+  var cfg=scenes[index];if(!cfg.media)return;
+  if(USE_VIDEO&&cfg.video){
+   if(preloaded[cfg.video])return;
+   var pv=document.createElement('video');pv.muted=true;pv.preload='auto';pv.setAttribute('playsinline','');
+   pv.src=cfg.video;preloaded[cfg.video]=pv;return;
+  }
+  if(preloaded[cfg.media])return;
   var im=new Image();
   im.onerror=function(){var q=new Image();q.src=PUBLIC_BASE+cfg.media;preloaded[cfg.media]=q;};
   preloaded[cfg.media]=im;im.src=cfg.media;
@@ -212,7 +274,7 @@ h1 span{display:block;color:#f0c484;font-style:italic}
   outgoing.classList.remove('active');outgoing.classList.add('leaving');outgoing.setAttribute('aria-hidden','true');
   current=idx;front=1-front;
   incoming.classList.add('active');incoming.setAttribute('aria-hidden','false');
-  setTimeout(function(){outgoing.innerHTML='';outgoing.className='scene';preload(nextIndex());},750);
+  setTimeout(function(){stopLayer(outgoing);outgoing.innerHTML='';outgoing.className='scene';preload(nextIndex());},750);
   schedule();
  }
  function start(){
