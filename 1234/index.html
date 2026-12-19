@@ -71,13 +71,12 @@ h1 span{display:block;color:#f0c484;font-style:italic}
  Coloca este HTML junto a fotos/ y videos/, incluidos en el paquete.
  No sustituye index.html.
  Todas las piezas se muestran por vuelta; no depende de fuentes externas.
- Fire TV: los tres clips se reproducen como imágenes WebP animadas.
- No se emplea un elemento de vídeo nativo: todo gira con el lienzo.
+ Fire TV: los tres clips son MP4 pintados en un canvas, que gira con el resto del lienzo.
  Tamaños y recortes personalizados: size = resolución original; crop = x,y,ancho,alto.
  bounds = zona vertical en porcentajes reservada al producto. No se modifican los archivos.
  Giro: punto discreto en la esquina superior derecha. Selección/OK con mando.
  La preferencia se guarda en el navegador cuando está permitido.
- Videos: MP4 original en canvas (fluido); ?webp=1 usa los WebP animados.
+ Videos: solo MP4, pintados en canvas (decodificación por hardware, fluido).
  Bucle continuo 24/7: video invisible anti-salvapantallas, vigilante de bloqueos y recarga limpia cada 3 h.
  URL opcional: ?giro=izquierda | ?giro=derecha | ?giro=ninguno
 */
@@ -88,9 +87,9 @@ h1 span{display:block;color:#f0c484;font-style:italic}
   {type:'type',kicker:'AFTER DARK',title:['Tapeo, cenas','y cócteles'],detail:'Tu noche empieza en ISLA',seconds:3},
   {type:'squared food-portrait photo',kicker:'TAPEO',title:['Nachos','Pulled Isla'],detail:'Para compartir',seconds:4.5,media:'fotos/nachos.webp',size:[1536,1024],crop:[268,0,1000,1024]},
   {type:'squared food-portrait photo',kicker:'TAPEO',title:['Provolone','fundido'],detail:'Para compartir',seconds:4.5,media:'fotos/provolone.webp',size:[1122,1402]},
-  {type:'motion photo',kicker:'CENAS',title:['Brioches','gourmet'],detail:'Pulled Porky',seconds:6,media: ,video:'videos/pulled.mp4',size:[768,1024],bounds:[30,85]},
-  {type:'motion photo',kicker:'CENAS',title:['Brioches','gourmet'],detail:'Revuelto Isla',seconds:6,media:,video:'videos/revueltobrioche.mp4',size:[768,1024],bounds:[30,85]},
-  {type:'motion photo',kicker:'TAPEO & CENAS',title:['Serranito','Isla'],detail:'Para compartir',seconds:6,media:,video:'videos/serranitoisla.mp4',size:[768,960],bounds:[30,85]},
+  {type:'motion photo',kicker:'CENAS',title:['Brioches','gourmet'],detail:'Pulled Porky',seconds:6,video:'videos/pulled.mp4',size:[768,1024],bounds:[30,85]},
+  {type:'motion photo',kicker:'CENAS',title:['Brioches','gourmet'],detail:'Revuelto Isla',seconds:6,video:'videos/revueltobrioche.mp4',size:[768,1024],bounds:[30,85]},
+  {type:'motion photo',kicker:'TAPEO & CENAS',title:['Serranito','Isla'],detail:'Para compartir',seconds:6,video:'videos/serranitoisla.mp4',size:[768,960],bounds:[30,85]},
   {type:'portrait photo',kicker:'COCTELERÍA',title:['Cócteles','de autor'],seconds:4.5,media:'fotos/donjuliopump.webp',size:[1365,2048],crop:[95,460,1165,1390],bounds:[31,91]},
   {type:'portrait photo',kicker:'COCTELERÍA',title:['Cócteles','de autor'],seconds:4.5,media:'fotos/chaipump1.webp',size:[1365,2048],crop:[20,720,1100,1320],bounds:[31,91]},
   {type:'squared photo',kicker:'COCTELERÍA',title:['Cócteles','de autor'],detail:'ISLA After Dark',seconds:4.5,media:'fotos/oldpump.webp',size:[1024,1024]},
@@ -102,7 +101,6 @@ h1 span{display:block;color:#f0c484;font-style:italic}
  var root=document.getElementById('screen'),rotate=document.getElementById('rotate');
  var lastTick=Date.now(),boot=Date.now(),stalls=0,layers=[],current=0,front=0,timer=null,armedTimer=null,flip=false,lock=null,started=false;
  var query=window.location.search||'';
- var USE_VIDEO=!/(?:[?&])webp=1(?:&|$)/.test(query);
  try{flip=localStorage.getItem('isla-tv-orientacion')==='izquierda';}catch(e){}
  if(/(?:[?&])giro=izquierda(?:&|$)/.test(query))flip=true;
  if(/(?:[?&])giro=derecha(?:&|$)/.test(query))flip=false;
@@ -186,7 +184,7 @@ h1 span{display:block;color:#f0c484;font-style:italic}
  }
  /* Video MP4 (decodificado por hardware) pintado en un <canvas>: el canvas sí gira y se
     recorta con el resto de la página, y la Fire TV lo mueve con fluidez. Si el MP4 falla
-    o no da imágenes en 6 s, se usa automáticamente el WebP de respaldo. */
+    o no da imágenes en 6 s, la escena sigue solo con su texto. */
  function loadVideo(layer,container,cfg){
   var v=preloaded[cfg.video];
   if(v&&v.tagName==='VIDEO'){delete preloaded[cfg.video];}else{v=document.createElement('video');}
@@ -205,7 +203,7 @@ h1 span{display:block;color:#f0c484;font-style:italic}
   function fallback(){
    if(dead)return;stop();layer._stop=null;
    if(canvas.parentNode)canvas.parentNode.removeChild(canvas);
-   loadAsset(container,cfg.media,cfg);
+   if(container.parentNode)container.parentNode.removeChild(container);
   }
   function onMeta(){
    var vw=v.videoWidth,vh=v.videoHeight;if(!vw||!vh)return;
@@ -239,7 +237,7 @@ h1 span{display:block;color:#f0c484;font-style:italic}
   stopLayer(layer);layer.innerHTML='';layer.className='scene '+scenes[index].type;
   layer.setAttribute('aria-hidden','true');
   var cfg=scenes[index],media=make('div','media');
-  if(cfg.media){fitMedia(media,cfg);layer.appendChild(media);if(USE_VIDEO&&cfg.video)loadVideo(layer,media,cfg);else loadAsset(media,cfg.media,cfg);}
+  if(cfg.media||cfg.video){fitMedia(media,cfg);layer.appendChild(media);if(cfg.video)loadVideo(layer,media,cfg);else loadAsset(media,cfg.media,cfg);}
   layer.appendChild(make('div','shade'));layer.appendChild(make('div','frame'));
   var brand=make('div','brand','ISLA');
   brand.appendChild(make('small','','BRUNCH & BAR'));layer.appendChild(brand);
@@ -255,8 +253,8 @@ h1 span{display:block;color:#f0c484;font-style:italic}
     Así nunca hay dos WebP animados decodificándose a la vez. */
  var preloaded={};
  function preload(index){
-  var cfg=scenes[index];if(!cfg.media)return;
-  if(USE_VIDEO&&cfg.video){
+  var cfg=scenes[index];if(!cfg.media&&!cfg.video)return;
+  if(cfg.video){
    if(preloaded[cfg.video])return;
    var pv=document.createElement('video');pv.muted=true;pv.preload='auto';pv.setAttribute('playsinline','');
    pv.src=cfg.video;preloaded[cfg.video]=pv;return;
