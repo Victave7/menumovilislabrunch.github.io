@@ -49,8 +49,16 @@ h1 span{display:block;font-style:italic;color:var(--accent)}
 .scene.type .copy{top:46%;transform:translateY(-50%)}
 .scene.type h1{font-size:calc(var(--u)*13.2);line-height:1.02}
 .scene.type .footer{bottom:15%;font-size:calc(var(--u)*4.3)}
+/* Carteles tipográficos: anuncian la variedad sin simular fotografías. */
+.scene.feature .copy{top:26%;transform:none}
+.scene.feature h1{font-size:calc(var(--u)*12.6);line-height:1.04}
+.feature-list{position:absolute;top:53%;left:10%;width:80%;text-align:center;z-index:4;font-size:calc(var(--u)*5.5);line-height:1.2;font-family:Georgia,'Times New Roman',serif;color:var(--ink)}
+.feature-item{padding:calc(var(--u)*3.25) 0}
+.feature-item+.feature-item{border-top:1px solid var(--line)}
+.scene.feature .footer{bottom:9%;font-size:calc(var(--u)*3.8)}
 .scene.active .copy{animation:appear .5s ease-out both}
 .scene.type.active .copy{animation:center-appear .5s ease-out both}
+.scene.feature.active .copy{animation:appear .5s ease-out both}
 @keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes center-appear{from{opacity:0;transform:translateY(-47%)}to{opacity:1;transform:translateY(-50%)}}
 /* Control discreto compartido con la TV de noche. */
@@ -59,6 +67,8 @@ h1 span{display:block;font-style:italic;color:var(--accent)}
 #rotate:hover,#rotate.armed{background:rgba(20,56,42,.9);color:#fff8e9;box-shadow:0 0 0 1px #cfbb93}
 #rotate:hover:after,#rotate.armed:after{opacity:0}
 @media (prefers-reduced-motion:reduce){.scene,.asset{transition:none!important}.scene.active .copy{animation:none!important}}
+/* Diagnóstico privado, visible sólo con ?estado=1. */
+#tv-status{position:absolute;left:2%;bottom:1%;z-index:12;max-width:96%;padding:5px 8px;border-radius:4px;background:rgba(0,0,0,.82);color:white;font:600 calc(var(--u)*2.1)/1.4 Arial,sans-serif;pointer-events:none}
 </style>
 </head>
 <body>
@@ -86,32 +96,26 @@ h1 span{display:block;font-style:italic;color:var(--accent)}
   revuelto:{file:'revueltobrioche-tv.webp',size:[720,960],poster:'revuelto-poster.webp'},
   mango:{file:'matcha-mango.webp',size:[1080,1920],crop:[50,280,980,1500]},
   fresa:{file:'matcha-fresa.webp',size:[1080,1920],crop:[50,380,980,1400]},
-  ube:{file:'ube.webp',size:[1080,1920],crop:[165,320,915,1440]},
   cafe:{file:'ice-cream-brulee.webp',size:[1448,1086],crop:[240,0,970,1086]},
-  blue:{file:'blue.webp',size:[1080,1920],crop:[35,200,1010,1550]},
   bagel:{file:'bagel.webp',size:[1080,1920],crop:[0,545,1080,1050]},
   dulce:{file:'dulce.webp',size:[1080,1920],crop:[0,510,1080,1110]},
   serranito:{file:'serranito.webp',size:[1122,1402]},
-  nachos:{file:'nachos.webp',size:[1536,1024]},
-  beber:{file:'beberloop-tv.webp',size:[720,1280],crop:[0,87,720,1133],poster:'matcha-mango.webp'},
-  comer:{file:'comerloop-tv.webp',size:[720,1280],crop:[0,73,720,1160],poster:'bagel.webp'}
+  nachos:{file:'nachos.webp',size:[1536,1024]}
  };
  // Las cuatro categorías estrella deben verse en los primeros 25 segundos.
  var scenes=[
   {theme:'forest',layout:'duo',title:['Brunch','en ISLA'],kicker:'DESAYUNOS & BRUNCH',items:[{p:P.fru,name:'Fru Creation',sub:'Brioche'},{p:P.fresa,name:'Matcha frutal',sub:'Ceremonial'}],footer:'Brioches · Matcha · Ube · Café',seconds:4.5},
   {theme:'matcha',title:['Matcha','ceremonial'],kicker:'MATCHA',p:P.mango,footer:'Frutal · Latte · Cold foam',seconds:5},
   {theme:'cream',title:['Brioches','gourmet'],kicker:'BRUNCH',p:P.revuelto,footer:'Brioche Revuelto',seconds:6},
-  {theme:'ube',title:['Descubre','el ube'],kicker:'UBE',p:P.ube,footer:'Ube Latte · Frappé · Cold foam',seconds:5},
+  {theme:'ube',layout:'type feature',title:['Descubre','el ube'],kicker:'BEBIDAS DE ISLA',lines:['Ube Latte','Ube Passion Frappé','Cold Foam Ube'],footer:'Caliente o con hielo',seconds:5},
   {theme:'coffee',title:['Café','a tu gusto'],kicker:'CAFETERÍA',p:P.cafe,footer:'Ice Cream Brûlée · Cafés clásicos y especiales',seconds:5},
   {theme:'forest',layout:'duo',title:['Nuestros','brioches'],kicker:'BRUNCH',items:[{p:P.fru,name:'Fru Creation',sub:'Aguacate y huevo'},{p:P.pulled,name:'Pulled Porky',sub:'Pulled pork'}],footer:'Más sabores en nuestra carta',seconds:5.5},
-  {theme:'matcha',title:['Matcha','& Ube'],kicker:'BEBIDAS DE ISLA',p:P.beber,footer:'Matcha · Ube · Smoothies',seconds:10.8},
   {theme:'cream',layout:'duo',title:['Bagels','& dulce'],kicker:'BRUNCH',items:[{p:P.bagel,name:'Bagels',sub:'Salados'},{p:P.dulce,name:'Brioche dulce',sub:'Dulces de ISLA'}],footer:'Pancakes · Yogures · Carrot cake',seconds:5.5},
-  {theme:'blue',title:['Smoothies','& zumos'],kicker:'BEBIDAS',p:P.blue,footer:'Blue Power Shake · Zumos naturales',seconds:4.7},
-  {theme:'cream',title:['Brunch','a tu manera'],kicker:'DESAYUNOS',p:P.comer,footer:'Brioches · Bagels · Dulces',seconds:8.6},
+  {theme:'blue',layout:'type feature',title:['Smoothies','& zumos'],kicker:'BEBIDAS',lines:['Blue Power Shake','Passion Mango Tropic','Zumos naturales'],seconds:4.7},
   {theme:'forest',layout:'duo',title:['Para','compartir'],kicker:'TAPEO',items:[{p:P.serranito,name:'Serranito',sub:'Toast'},{p:P.nachos,name:'Nachos',sub:'Pulled Isla'}],footer:'También tenemos tapeo',seconds:5.5},
   {theme:'forest',layout:'type',title:['Hoy toca','ISLA'],kicker:'BRUNCH & BAR',footer:'Brunch · Matcha · Ube · Café',seconds:3}
  ];
- var root=document.getElementById('screen'),rotate=document.getElementById('rotate'),layers=[],current=0,front=0,timer=null,armedTimer=null,flip=false,lock=null,started=false;
+ var root=document.getElementById('screen'),rotate=document.getElementById('rotate'),layers=[],current=0,front=0,timer=null,armedTimer=null,flip=false,lock=null,started=false,swapTimer=null,deadline=0,wakeBusy=false,retryAt=0,wakeState="pendiente",status=null;
  var q=window.location.search||'';
  try{flip=localStorage.getItem('isla-tv-orientacion')==='izquierda';}catch(e){}
  if(/(?:[?&])giro=izquierda(?:&|$)/.test(q))flip=true;
@@ -162,23 +166,89 @@ h1 span{display:block;font-style:italic;color:var(--accent)}
    if(item.sub)label.appendChild(make('small','',item.sub));row.appendChild(visual);row.appendChild(label);duo.appendChild(row);
    mountMedia(visual,item.p,.85*.58*9/16/(.57*.482),94);
   });}
+  if(c.lines){
+   var list=make('div','feature-list');c.lines.forEach(function(line){list.appendChild(make('div','feature-item',line));});layer.appendChild(list);
+  }
   if(c.footer)layer.appendChild(make('div','footer',c.footer));
  }
  function next(){return(current+1)%scenes.length;}
  function cue(){prepare(layers[1-front],next());}
- function schedule(){clearTimeout(timer);timer=setTimeout(advance,scenes[current].seconds*1000);}
+ function schedule(){
+  clearTimeout(timer);
+  var delay=scenes[current].seconds*1000;
+  deadline=Date.now()+delay;
+  timer=setTimeout(advance,delay);
+  updateStatus();
+ }
  function advance(){
   var previous=layers[front],incoming=layers[1-front];
   previous.classList.remove('active');previous.classList.add('leaving');previous.setAttribute('aria-hidden','true');
   current=next();front=1-front;incoming.classList.add('active');incoming.setAttribute('aria-hidden','false');
-  setTimeout(function(){cue();},600);schedule();
+  clearTimeout(swapTimer);swapTimer=setTimeout(function(){cue();},600);schedule();
  }
- function start(){if(started)return;started=true;prepare(layers[front],current);layers[front].classList.add('active');layers[front].setAttribute('aria-hidden','false');cue();schedule();}
+ /* Vuelve a componer ambas capas sin recargar la página ni depender
+    de una nueva descarga del HTML. Cancela cualquier transición pendiente. */
+ function rebuild(){
+  clearTimeout(timer);clearTimeout(swapTimer);
+  prepare(layers[front],current);
+  layers[front].classList.add('active');
+  layers[front].setAttribute('aria-hidden','false');
+  cue();
+  schedule();
+ }
+ function start(){if(started)return;started=true;rebuild();}
  function fullscreen(){if(document.fullscreenElement||document.webkitFullscreenElement)return;var t=document.documentElement,f=t.requestFullscreen||t.webkitRequestFullscreen;if(f){try{var p=f.call(t);if(p&&p.catch)p.catch(function(){});}catch(e){}}}
- function keepAwake(){if(!lock&&navigator.wakeLock&&navigator.wakeLock.request){navigator.wakeLock.request('screen').then(function(v){lock=v;lock.addEventListener('release',function(){lock=null;});}).catch(function(){});}}
+ /* Solicitud real de pantalla encendida, sin audio ni vídeo invisible.
+    El navegador/SO conserva la decisión final. Se recupera tras cada
+    liberación, cambio de visibilidad y vuelta de la aplicación. */
+ function updateStatus(){
+  if(status)status.textContent='ISLA TV · '+(current+1)+'/'+scenes.length+' · pantalla: '+wakeState;
+ }
+ function keepAwake(force){
+  if(document.hidden){wakeState='página oculta';updateStatus();return;}
+  if(lock&&!lock.released){wakeState='bloqueo de pantalla activo';updateStatus();return;}
+  if(!navigator.wakeLock||typeof navigator.wakeLock.request!=='function'){
+   wakeState='Wake Lock no compatible';updateStatus();return;
+  }
+  if(wakeBusy||(!force&&Date.now()<retryAt))return;
+  wakeBusy=true;wakeState='solicitando';updateStatus();
+  function denied(){
+   wakeBusy=false;lock=null;retryAt=Date.now()+30000;
+   wakeState='no concedido; reintento automático';updateStatus();
+  }
+  try{
+   navigator.wakeLock.request('screen').then(function(v){
+    lock=v;wakeBusy=false;wakeState='bloqueo de pantalla activo';updateStatus();
+    v.addEventListener('release',function(){
+     if(lock===v)lock=null;
+     wakeState=document.hidden?'página oculta':'liberado; reintentando';
+     updateStatus();retryAt=Date.now()+2000;
+     if(!document.hidden)setTimeout(function(){keepAwake(false);},2500);
+    });
+   }).catch(denied);
+  }catch(e){denied();}
+ }
+ // Vigilante del bucle: comprueba que la escena esté activa y que el
+ // temporizador no haya quedado atrasado por suspensión o ralentización.
+ function healthCheck(force){
+  if(document.hidden)return;
+  if(started&&(!layers[front].classList.contains('active')||
+    (deadline&&Date.now()>deadline+7000)))rebuild();
+  keepAwake(force);
+  updateStatus();
+ }
+ function resume(){healthCheck(true);}
+ if(/(?:[?&])estado=1(?:&|$)/.test(window.location.search||'')){
+  status=make('div','','');status.id='tv-status';root.appendChild(status);
+ }
  document.addEventListener('keydown',function(e){var k=e.key||'',n=e.keyCode;if(k==='r'||k==='R'){turn();e.preventDefault();return;}if(k==='f'||k==='F'){fullscreen();return;}if(/^Arrow/.test(k)||(n>=37&&n<=40)){rotate.focus();arm();e.preventDefault();}});
- document.addEventListener('click',function(){fullscreen();keepAwake();});document.addEventListener('visibilitychange',function(){if(!document.hidden)keepAwake();});
- start();keepAwake();
+ document.addEventListener('click',function(){fullscreen();keepAwake(true);});
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)resume();});
+ window.addEventListener('pageshow',resume);
+ window.addEventListener('focus',resume);
+ window.addEventListener('online',resume);
+ setInterval(function(){healthCheck(false);},15000);
+ start();keepAwake(true);
 }());
 </script>
 </body>
