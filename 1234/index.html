@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#101510">
+<title>ISLA After Dark | Escaparate TV</title>
+<style>
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#101510;color:#fff9ed}
+body{font-family:Arial,Helvetica,sans-serif;cursor:none}
+#screen{position:absolute;top:50%;left:50%;width:100vw;height:177.7778vw;max-width:56.25vh;max-height:100vh;transform:translate(-50%,-50%);overflow:hidden;background:#101510;--u:1vmin;--u:min(1vw,.5625vh)}
+body.flip #screen{transform:translate(-50%,-50%) rotate(180deg)}
+@media (orientation:landscape){
+ #screen{width:100vh;height:177.7778vh;max-width:56.25vw;max-height:100vw;transform:translate(-50%,-50%) rotate(90deg);--u:1vmin;--u:min(1vh,.5625vw)}
+ body.flip #screen{transform:translate(-50%,-50%) rotate(-90deg)}
+ body.giro-ninguno #screen{width:56.25vh;height:100vh;max-width:100vw;max-height:100vh;transform:translate(-50%,-50%);--u:.5625vh}
+}
+.scene{position:absolute;top:0;right:0;bottom:0;left:0;opacity:0;visibility:hidden;overflow:hidden;background:radial-gradient(ellipse at 70% 30%,#272c20,#101510 63%,#080b09);transition:opacity .55s ease,visibility 0s linear .55s}
+.scene.active{opacity:1;visibility:visible;transition:opacity .55s ease;z-index:2}
+.scene.leaving{visibility:visible;z-index:1}
+.frame{position:absolute;top:3%;right:5%;bottom:3%;left:5%;border:1px solid rgba(226,189,128,.27);pointer-events:none;z-index:3}
+.brand{position:absolute;top:6%;left:0;width:100%;text-align:center;z-index:4;font-family:Georgia,'Times New Roman',serif;font-size:calc(var(--u)*6.7);line-height:1;font-weight:700;letter-spacing:.27em;padding-left:.27em;color:#fff9ed;text-shadow:0 2px 9px #080907}
+.brand small{display:block;font:700 calc(var(--u)*1.9)/1.4 Arial,sans-serif;color:#e6b775;letter-spacing:.28em;margin-top:calc(var(--u)*1.1);padding-left:0}
+/* Zona de producto: SIEMPRE dentro del marco dorado. El JS calcula un
+   rectángulo independiente para cada pieza sin deformarla.
+   No hay zoom, ni imágenes a sangre, ni degradado sobre el producto. */
+.media{position:absolute;left:50%;top:31%;width:84%;height:53%;transform:translateX(-50%);overflow:hidden;background:#101510;border-radius:calc(var(--u)*1.1);box-shadow:0 0 0 1px rgba(226,189,128,.34),0 10px 28px rgba(0,0,0,.24);z-index:2}
+.asset{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .35s ease;object-position:center;max-width:none;max-height:none;display:block}
+.asset.ready{opacity:1}
+.scene .shade{position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(180deg,rgba(8,12,9,.22),transparent 28%,transparent 80%,rgba(8,12,9,.22));z-index:1;pointer-events:none}
+.scene.food-landscape .copy{top:17%}
+.scene.food-landscape .detail{bottom:15%}
+.copy{position:absolute;top:13%;left:7%;width:86%;text-align:center;z-index:4;text-shadow:0 2px 15px rgba(0,0,0,.62)}
+.kicker{font-size:calc(var(--u)*3.1);line-height:1.15;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#eac085;margin:0 0 calc(var(--u)*2)}
+h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:calc(var(--u)*10.4);line-height:1.04;letter-spacing:-.05em;margin:0}
+h1 span{display:block;color:#f0c484;font-style:italic}
+
+.detail{position:absolute;bottom:8%;left:8%;width:84%;font-size:calc(var(--u)*4);font-weight:600;line-height:1.4;text-align:center;z-index:4;text-shadow:0 2px 12px #080a08;letter-spacing:.04em}
+.detail:before{content:"";display:block;width:calc(var(--u)*11);height:1px;background:#d9ac69;margin:0 auto calc(var(--u)*3)}
+.scene.type .copy{top:49%;transform:translateY(-50%)}
+.scene.type h1{font-size:calc(var(--u)*13.2);line-height:1.01}
+.scene.type .detail{bottom:15%;font-size:calc(var(--u)*4.6);line-height:1.5}
+.scene.type .shade{background:linear-gradient(180deg,transparent 65%,rgba(4,8,5,.24))}
+.scene.active .copy{animation:enter .55s ease-out both}
+.scene.type.active .copy{animation:center-enter .55s ease-out both}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes center-enter{from{opacity:0;transform:translateY(-47%)}to{opacity:1;transform:translateY(-50%)}}
+/* Control privado: punto en la esquina superior derecha del anuncio.
+   Aparece el icono únicamente al enfocarlo, pulsarlo o acercar el cursor. */
+#rotate{position:absolute;top:1.5%;right:1.8%;z-index:10;width:calc(var(--u)*8.5);height:calc(var(--u)*8.5);min-width:36px;min-height:36px;border:0;border-radius:50%;padding:0;background:transparent;color:transparent;font:400 calc(var(--u)*5)/1 Arial;outline:none;cursor:pointer;transition:background .15s,color .15s}
+#rotate:after{content:"";position:absolute;right:14%;top:14%;width:4px;height:4px;border-radius:50%;background:#c9ae80;opacity:.34}
+#rotate:hover,#rotate.armed{background:rgba(22,25,20,.86);color:#eac085;box-shadow:0 0 0 1px rgba(230,185,120,.5)}
+#rotate:hover:after,#rotate.armed:after{opacity:0}
+@media (prefers-reduced-motion:reduce){.scene,.asset{transition:none!important}.scene.active .copy{animation:none!important}}
+</style>
+</head>
+<body>
+<main id="screen" aria-label="ISLA After Dark — Tapeo, cenas y cócteles">
+<button id="rotate" type="button" aria-label="Girar pantalla" title="Girar pantalla">↻</button>
+</main>
+<noscript><div style="position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;background:#111713;text-align:center;font:bold 6vmin Georgia,serif;color:#f5e1bb">ISLA<br>Tapeo, cenas y cócteles</div></noscript>
+<script>
+/*
+ ISLA AFTER DARK — TV VERTICAL, 9:16
+ Coloca este HTML junto a fotos/ y videos/, incluidos en el paquete.
+ No sustituye index.html.
+ Todas las piezas se muestran por vuelta; no depende de fuentes externas.
+ Tamaños y recortes personalizados: size = resolución original; crop = x,y,ancho,alto.
+ bounds = zona vertical en porcentajes reservada al producto. No se modifican los archivos.
+ Giro: punto discreto en la esquina superior derecha. Selección/OK con mando.
+ La preferencia se guarda en el navegador cuando está permitido.
+ URL opcional: ?giro=izquierda | ?giro=derecha | ?giro=ninguno
+*/
+(function(){
+ 'use strict';
+ var PUBLIC_BASE='https://www.islabrunchbar.com/Cocteles/';
+ var scenes=[
+  {type:'type',kicker:'AFTER DARK',title:['Tapeo, cenas','y cócteles'],detail:'Tu noche empieza en ISLA',seconds:3},
+  {type:'food-landscape photo',kicker:'TAPEO',title:['Nachos','Pulled Isla'],detail:'Para compartir',seconds:4.5,media:'fotos/nachos.webp',size:[1536,1024],bounds:[37,74]},
+  {type:'squared food-portrait photo',kicker:'TAPEO',title:['Provolone','fundido'],detail:'Para compartir',seconds:4.5,media:'fotos/provolone.webp',size:[1122,1402]},
+  {type:'video',kicker:'CENAS',title:['Brioches','gourmet'],detail:'Pulled Porky',seconds:6,media:'videos/pulled.mp4',size:[768,1024]},
+  {type:'video',kicker:'CENAS',title:['Brioches','gourmet'],detail:'Revuelto Isla',seconds:6,media:'videos/revueltobrioche.mp4',size:[768,1024]},
+  {type:'video',kicker:'TAPEO & CENAS',title:['Serranito','Isla'],detail:'Para compartir',seconds:6,media:'videos/serranitoisla.mp4',size:[768,960]},
+  {type:'portrait photo',kicker:'COCTELERÍA',title:['Cócteles','de autor'],seconds:4.5,media:'fotos/donjuliopump.webp',size:[1365,2048],crop:[95,460,1165,1390],bounds:[31,91]},
+  {type:'portrait photo',kicker:'COCTELERÍA',title:['Cócteles','de autor'],seconds:4.5,media:'fotos/chaipump1.webp',size:[1365,2048],crop:[20,720,1100,1320],bounds:[31,91]},
+  {type:'squared photo',kicker:'COCTELERÍA',title:['Cócteles','de autor'],detail:'ISLA After Dark',seconds:4.5,media:'fotos/oldpump.webp',size:[1024,1024]},
+  {type:'wide photo',kicker:'ESPECIALES DE TEMPORADA',title:['Cócteles','de Navidad'],detail:'ISLA Christmas Collection',seconds:4.5,media:'fotos/xmas.webp',size:[1671,941],crop:[390,0,940,941]},
+  {type:'wide photo',kicker:'ESPECIALES DE TEMPORADA',title:['Cócteles','de Navidad'],detail:'ISLA Christmas Collection',seconds:4.5,media:'fotos/xmasparadise.webp',size:[1672,941],crop:[370,0,940,941]},
+  {type:'type',kicker:'COCTELERÍA & BAR',title:['Mojitos','& Spritz'],detail:'Estrella Galicia bien fría',seconds:4},
+  {type:'type',kicker:'AFTER DARK',title:['Hoy cenamos','en ISLA'],detail:'Tapeo · Cenas · Cócteles',seconds:3}
+ ];
+ var root=document.getElementById('screen'),rotate=document.getElementById('rotate');
+ var layers=[],current=0,front=0,timer=null,armedTimer=null,flip=false,lock=null,started=false;
+ var query=window.location.search||'';
+ try{flip=localStorage.getItem('isla-tv-orientacion')==='izquierda';}catch(e){}
+ if(/(?:[?&])giro=izquierda(?:&|$)/.test(query))flip=true;
+ if(/(?:[?&])giro=derecha(?:&|$)/.test(query))flip=false;
+ if(/(?:[?&])giro=ninguno(?:&|$)/.test(query))document.body.classList.add('giro-ninguno');
+ function applyRotation(){
+  document.body.classList.toggle('flip',flip);
+  rotate.setAttribute('aria-pressed',String(flip));
+ }
+ applyRotation();
+ function arm(){
+  clearTimeout(armedTimer);rotate.classList.add('armed');
+  armedTimer=setTimeout(function(){rotate.classList.remove('armed');},1800);
+ }
+ function turn(){
+  document.body.classList.remove('giro-ninguno');
+  flip=!flip;applyRotation();
+  try{localStorage.setItem('isla-tv-orientacion',flip?'izquierda':'derecha');}catch(e){}
+  arm();
+ }
+ rotate.addEventListener('focus',arm);
+ rotate.addEventListener('click',function(e){e.stopPropagation();turn();});
+ function make(tag,cls,value){
+  var el=document.createElement(tag);if(cls)el.className=cls;if(value)el.textContent=value;return el;
+ }
+ for(var i=0;i<2;i++){
+  var layer=make('section','scene');layer.setAttribute('aria-hidden','true');root.appendChild(layer);layers.push(layer);
+ }
+ function stop(layer){
+  var video=layer.querySelector('video');
+  if(video){video.pause();video.removeAttribute('src');video.load();}
+ }
+ /* En el lienzo 9:16, 1% de ancho equivale a .5625% de altura.
+    El rectángulo queda centrado en la zona libre de texto.
+    Los recortes de cóctel eliminan únicamente fondo sobrante. */
+ function fitMedia(container,cfg){
+  var box=cfg.crop||[0,0,cfg.size[0],cfg.size[1]],bounds=cfg.bounds||[31,84];
+  var aspect=box[2]/box[3],w=Math.min(84,(bounds[1]-bounds[0])*aspect*16/9);
+  var h=w/aspect*9/16;
+  container.style.width=w+'%';
+  container.style.height=h+'%';
+  container.style.top=(bounds[0]+(bounds[1]-bounds[0]-h)/2)+'%';
+ }
+ function loadAsset(container,path,cfg){
+  if(!path)return;
+  var isVideo=/\.mp4$/i.test(path),asset=make(isVideo?'video':'img','asset');
+  asset.setAttribute('aria-hidden','true');
+  if(cfg.crop){
+   var c=cfg.crop,sz=cfg.size;
+   asset.style.width=(sz[0]/c[2]*100)+'%';
+   asset.style.height=(sz[1]/c[3]*100)+'%';
+   asset.style.left=(-c[0]/c[2]*100)+'%';
+   asset.style.top=(-c[1]/c[3]*100)+'%';
+  }
+  if(isVideo){
+   asset.muted=true;asset.defaultMuted=true;asset.loop=true;asset.preload='auto';
+   asset.playsInline=true;asset.setAttribute('muted','');asset.setAttribute('playsinline','');
+  }else{asset.alt='';asset.decoding='async';}
+  var publicTried=false,failed=false;
+  function ready(){if(asset.parentNode===container)asset.classList.add('ready');}
+  function fail(){
+   if(failed||asset.parentNode!==container)return;
+   if(!publicTried && asset.src!==PUBLIC_BASE+path){publicTried=true;asset.src=PUBLIC_BASE+path;return;}
+   failed=true;if(isVideo)asset.pause();
+   container.removeChild(asset);
+  }
+  asset.addEventListener(isVideo?'loadeddata':'load',ready);
+  asset.addEventListener('error',fail);
+  container.appendChild(asset);asset.src=path;
+  if(!isVideo&&asset.complete&&asset.naturalWidth)ready();
+ }
+ function prepare(layer,index){
+  stop(layer);layer.innerHTML='';layer.className='scene '+scenes[index].type;
+  layer.setAttribute('aria-hidden','true');
+  var cfg=scenes[index],media=make('div','media');
+  if(cfg.media){fitMedia(media,cfg);layer.appendChild(media);loadAsset(media,cfg.media,cfg);}
+  layer.appendChild(make('div','shade'));layer.appendChild(make('div','frame'));
+  var brand=make('div','brand','ISLA');
+  brand.appendChild(make('small','','BRUNCH & BAR'));layer.appendChild(brand);
+  var copy=make('div','copy');
+  copy.appendChild(make('p','kicker',cfg.kicker));
+  var title=make('h1','',cfg.title[0]);title.appendChild(make('span','',cfg.title[1]));copy.appendChild(title);
+  layer.appendChild(copy);
+  if(cfg.detail)layer.appendChild(make('div','detail',cfg.detail));
+ }
+ function play(layer){
+  var video=layer.querySelector('video');
+  if(video){
+   try{video.currentTime=0;}catch(e){}
+   var attempt=video.play();
+   if(attempt&&attempt.catch)attempt.catch(function(){/* Sigue el bucle aunque no pueda reproducir vídeo. */});
+  }
+ }
+ function nextIndex(){return(current+1)%scenes.length;}
+ function cueNext(){prepare(layers[1-front],nextIndex());}
+ function schedule(){clearTimeout(timer);timer=setTimeout(advance,scenes[current].seconds*1000);}
+ function advance(){
+  var outgoing=layers[front],incoming=layers[1-front];
+  outgoing.classList.remove('active');outgoing.classList.add('leaving');outgoing.setAttribute('aria-hidden','true');
+  current=nextIndex();front=1-front;
+  incoming.classList.add('active');incoming.setAttribute('aria-hidden','false');play(incoming);
+  setTimeout(function(){stop(outgoing);cueNext();},600);
+  schedule();
+ }
+ function start(){
+  if(started)return;started=true;prepare(layers[front],current);
+  layers[front].classList.add('active');layers[front].setAttribute('aria-hidden','false');
+  play(layers[front]);cueNext();schedule();
+ }
+ function fullscreen(){
+  if(document.fullscreenElement||document.webkitFullscreenElement)return;
+  var target=document.documentElement,method=target.requestFullscreen||target.webkitRequestFullscreen;
+  if(method){try{var p=method.call(target);if(p&&p.catch)p.catch(function(){});}catch(e){}}
+ }
+ function keepAwake(){
+  if(!lock && navigator.wakeLock && navigator.wakeLock.request){
+   navigator.wakeLock.request('screen').then(function(value){lock=value;lock.addEventListener('release',function(){lock=null;});}).catch(function(){});
+  }
+ }
+ document.addEventListener('keydown',function(e){
+  var k=e.key||'',code=e.keyCode;
+  if(k==='r'||k==='R'){turn();e.preventDefault();return;}
+  if(k==='f'||k==='F'){fullscreen();return;}
+  if(/^Arrow/.test(k)||(code>=37&&code<=40)){
+   rotate.focus();arm();e.preventDefault();
+  }
+  // Botón OK/Enter del mando: el botón nativo produce el evento click.
+ });
+ document.addEventListener('click',function(){fullscreen();keepAwake();});
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)keepAwake();});
+ start();keepAwake();
+}());
+</script>
+</body>
+</html>
