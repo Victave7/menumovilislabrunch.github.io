@@ -67,6 +67,8 @@ h1 span{display:block;color:#f0c484;font-style:italic}
  Coloca este HTML junto a fotos/ y videos/, incluidos en el paquete.
  No sustituye index.html.
  Todas las piezas se muestran por vuelta; no depende de fuentes externas.
+ Fire TV: los tres clips se reproducen como imágenes WebP animadas.
+ No se emplea un elemento de vídeo nativo: todo gira con el lienzo.
  Tamaños y recortes personalizados: size = resolución original; crop = x,y,ancho,alto.
  bounds = zona vertical en porcentajes reservada al producto. No se modifican los archivos.
  Giro: punto discreto en la esquina superior derecha. Selección/OK con mando.
@@ -80,9 +82,9 @@ h1 span{display:block;color:#f0c484;font-style:italic}
   {type:'type',kicker:'AFTER DARK',title:['Tapeo, cenas','y cócteles'],detail:'Tu noche empieza en ISLA',seconds:3},
   {type:'food-landscape photo',kicker:'TAPEO',title:['Nachos','Pulled Isla'],detail:'Para compartir',seconds:4.5,media:'fotos/nachos.webp',size:[1536,1024],bounds:[37,74]},
   {type:'squared food-portrait photo',kicker:'TAPEO',title:['Provolone','fundido'],detail:'Para compartir',seconds:4.5,media:'fotos/provolone.webp',size:[1122,1402]},
-  {type:'video',kicker:'CENAS',title:['Brioches','gourmet'],detail:'Pulled Porky',seconds:6,media:'videos/pulled.mp4',size:[768,1024]},
-  {type:'video',kicker:'CENAS',title:['Brioches','gourmet'],detail:'Revuelto Isla',seconds:6,media:'videos/revueltobrioche.mp4',size:[768,1024]},
-  {type:'video',kicker:'TAPEO & CENAS',title:['Serranito','Isla'],detail:'Para compartir',seconds:6,media:'videos/serranitoisla.mp4',size:[768,960]},
+  {type:'motion photo',kicker:'CENAS',title:['Brioches','gourmet'],detail:'Pulled Porky',seconds:6,media:'videos/pulled-tv.webp',size:[768,1024],crop:[0,100,768,864]},
+  {type:'motion photo',kicker:'CENAS',title:['Brioches','gourmet'],detail:'Revuelto Isla',seconds:6,media:'videos/revueltobrioche-tv.webp',size:[768,1024],crop:[0,100,768,864]},
+  {type:'motion photo',kicker:'TAPEO & CENAS',title:['Serranito','Isla'],detail:'Para compartir',seconds:6,media:'videos/serranitoisla-tv.webp',size:[768,960],crop:[0,60,768,864]},
   {type:'portrait photo',kicker:'COCTELERÍA',title:['Cócteles','de autor'],seconds:4.5,media:'fotos/donjuliopump.webp',size:[1365,2048],crop:[95,460,1165,1390],bounds:[31,91]},
   {type:'portrait photo',kicker:'COCTELERÍA',title:['Cócteles','de autor'],seconds:4.5,media:'fotos/chaipump1.webp',size:[1365,2048],crop:[20,720,1100,1320],bounds:[31,91]},
   {type:'squared photo',kicker:'COCTELERÍA',title:['Cócteles','de autor'],detail:'ISLA After Dark',seconds:4.5,media:'fotos/oldpump.webp',size:[1024,1024]},
@@ -121,10 +123,6 @@ h1 span{display:block;color:#f0c484;font-style:italic}
  for(var i=0;i<2;i++){
   var layer=make('section','scene');layer.setAttribute('aria-hidden','true');root.appendChild(layer);layers.push(layer);
  }
- function stop(layer){
-  var video=layer.querySelector('video');
-  if(video){video.pause();video.removeAttribute('src');video.load();}
- }
  /* En el lienzo 9:16, 1% de ancho equivale a .5625% de altura.
     El rectángulo queda centrado en la zona libre de texto.
     Los recortes de cóctel eliminan únicamente fondo sobrante. */
@@ -136,10 +134,13 @@ h1 span{display:block;color:#f0c484;font-style:italic}
   container.style.height=h+'%';
   container.style.top=(bounds[0]+(bounds[1]-bounds[0]-h)/2)+'%';
  }
+ /* Imágenes fijas y animadas comparten exactamente la misma capa gráfica.
+    Evita que el motor de vídeo de Fire TV omita la rotación o el recorte. */
  function loadAsset(container,path,cfg){
   if(!path)return;
-  var isVideo=/\.mp4$/i.test(path),asset=make(isVideo?'video':'img','asset');
+  var asset=make('img','asset');
   asset.setAttribute('aria-hidden','true');
+  asset.alt='';asset.decoding='async';
   if(cfg.crop){
    var c=cfg.crop,sz=cfg.size;
    asset.style.width=(sz[0]/c[2]*100)+'%';
@@ -147,25 +148,20 @@ h1 span{display:block;color:#f0c484;font-style:italic}
    asset.style.left=(-c[0]/c[2]*100)+'%';
    asset.style.top=(-c[1]/c[3]*100)+'%';
   }
-  if(isVideo){
-   asset.muted=true;asset.defaultMuted=true;asset.loop=true;asset.preload='auto';
-   asset.playsInline=true;asset.setAttribute('muted','');asset.setAttribute('playsinline','');
-  }else{asset.alt='';asset.decoding='async';}
-  var publicTried=false,failed=false;
+  var publicTried=false;
   function ready(){if(asset.parentNode===container)asset.classList.add('ready');}
   function fail(){
-   if(failed||asset.parentNode!==container)return;
+   if(asset.parentNode!==container)return;
    if(!publicTried && asset.src!==PUBLIC_BASE+path){publicTried=true;asset.src=PUBLIC_BASE+path;return;}
-   failed=true;if(isVideo)asset.pause();
    container.removeChild(asset);
   }
-  asset.addEventListener(isVideo?'loadeddata':'load',ready);
+  asset.addEventListener('load',ready);
   asset.addEventListener('error',fail);
   container.appendChild(asset);asset.src=path;
-  if(!isVideo&&asset.complete&&asset.naturalWidth)ready();
+  if(asset.complete&&asset.naturalWidth)ready();
  }
  function prepare(layer,index){
-  stop(layer);layer.innerHTML='';layer.className='scene '+scenes[index].type;
+  layer.innerHTML='';layer.className='scene '+scenes[index].type;
   layer.setAttribute('aria-hidden','true');
   var cfg=scenes[index],media=make('div','media');
   if(cfg.media){fitMedia(media,cfg);layer.appendChild(media);loadAsset(media,cfg.media,cfg);}
@@ -178,14 +174,6 @@ h1 span{display:block;color:#f0c484;font-style:italic}
   layer.appendChild(copy);
   if(cfg.detail)layer.appendChild(make('div','detail',cfg.detail));
  }
- function play(layer){
-  var video=layer.querySelector('video');
-  if(video){
-   try{video.currentTime=0;}catch(e){}
-   var attempt=video.play();
-   if(attempt&&attempt.catch)attempt.catch(function(){/* Sigue el bucle aunque no pueda reproducir vídeo. */});
-  }
- }
  function nextIndex(){return(current+1)%scenes.length;}
  function cueNext(){prepare(layers[1-front],nextIndex());}
  function schedule(){clearTimeout(timer);timer=setTimeout(advance,scenes[current].seconds*1000);}
@@ -193,14 +181,14 @@ h1 span{display:block;color:#f0c484;font-style:italic}
   var outgoing=layers[front],incoming=layers[1-front];
   outgoing.classList.remove('active');outgoing.classList.add('leaving');outgoing.setAttribute('aria-hidden','true');
   current=nextIndex();front=1-front;
-  incoming.classList.add('active');incoming.setAttribute('aria-hidden','false');play(incoming);
-  setTimeout(function(){stop(outgoing);cueNext();},600);
+  incoming.classList.add('active');incoming.setAttribute('aria-hidden','false');
+  setTimeout(function(){cueNext();},600);
   schedule();
  }
  function start(){
   if(started)return;started=true;prepare(layers[front],current);
   layers[front].classList.add('active');layers[front].setAttribute('aria-hidden','false');
-  play(layers[front]);cueNext();schedule();
+  cueNext();schedule();
  }
  function fullscreen(){
   if(document.fullscreenElement||document.webkitFullscreenElement)return;

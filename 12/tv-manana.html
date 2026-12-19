@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#10382b">
+<title>ISLA Brunch | TV de mañana</title>
+<style>
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#10382b;color:#f8f2e7}
+body{font-family:Arial,Helvetica,sans-serif;cursor:none}
+#screen{position:absolute;top:50%;left:50%;width:100vw;height:177.7778vw;max-width:56.25vh;max-height:100vh;transform:translate(-50%,-50%);overflow:hidden;background:#10382b;--u:1vmin;--u:min(1vw,.5625vh)}
+body.flip #screen{transform:translate(-50%,-50%) rotate(180deg)}
+@media (orientation:landscape){
+ #screen{width:100vh;height:177.7778vh;max-width:56.25vw;max-height:100vw;transform:translate(-50%,-50%) rotate(90deg);--u:1vmin;--u:min(1vh,.5625vw)}
+ body.flip #screen{transform:translate(-50%,-50%) rotate(-90deg)}
+ body.giro-ninguno #screen{width:56.25vh;height:100vh;max-width:100vw;max-height:100vh;transform:translate(-50%,-50%);--u:.5625vh}
+}
+.scene{position:absolute;top:0;right:0;bottom:0;left:0;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .55s ease,visibility 0s linear .55s;--bg:#f4ecdf;--ink:#143c2f;--accent:#4e7054;--line:rgba(20,60,47,.23);--panel:rgba(20,60,47,.055);background:var(--bg);color:var(--ink)}
+.scene.active{z-index:2;opacity:1;visibility:visible;transition:opacity .55s ease}
+.scene.leaving{z-index:1;visibility:visible}
+.scene.forest{--bg:#123d2e;--ink:#fff8e9;--accent:#cfe2b5;--line:rgba(228,238,204,.26);--panel:rgba(255,255,255,.065)}
+.scene.matcha{--bg:#e3ead5;--ink:#18422b;--accent:#557b4d;--line:rgba(24,66,43,.23);--panel:rgba(255,255,255,.28)}
+.scene.ube{--bg:#eee1f3;--ink:#482c67;--accent:#8157a6;--line:rgba(72,44,103,.22);--panel:rgba(255,255,255,.29)}
+.scene.coffee{--bg:#efdfc8;--ink:#533521;--accent:#8a5838;--line:rgba(83,53,33,.23);--panel:rgba(255,255,255,.23)}
+.scene.blue{--bg:#e0edea;--ink:#174b4f;--accent:#397377;--line:rgba(23,75,79,.23);--panel:rgba(255,255,255,.25)}
+.frame{position:absolute;top:2.8%;bottom:2.8%;left:4.7%;right:4.7%;border:1px solid var(--line);border-radius:calc(var(--u)*1.5);z-index:3;pointer-events:none}
+.brand{position:absolute;top:5%;left:0;width:100%;text-align:center;font-family:Georgia,'Times New Roman',serif;font-size:calc(var(--u)*5.5);font-weight:bold;letter-spacing:.28em;padding-left:.28em;line-height:1;z-index:4}
+.brand small{display:block;font:700 calc(var(--u)*1.65)/1.2 Arial,sans-serif;letter-spacing:.23em;color:var(--accent);margin-top:calc(var(--u)*.8)}
+.copy{position:absolute;top:12%;left:7%;width:86%;text-align:center;z-index:4}
+.kicker{margin:0 0 calc(var(--u)*1.4);font-size:calc(var(--u)*2.65);line-height:1.2;letter-spacing:.18em;font-weight:700;color:var(--accent);text-transform:uppercase}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:calc(var(--u)*10.15);line-height:1.01;font-weight:400;letter-spacing:-.055em;margin:0}
+h1 span{display:block;font-style:italic;color:var(--accent)}
+.stage{position:absolute;top:30%;bottom:13%;left:7.5%;right:7.5%;overflow:hidden}
+.media{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;border-radius:calc(var(--u)*1.6);box-shadow:0 0 0 1px var(--line),0 6px 21px rgba(0,0,0,.12);background:var(--panel)}
+.asset{position:absolute;top:0;left:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;opacity:0;display:block;transition:opacity .3s ease}
+.asset.ready{opacity:1}
+.footer{position:absolute;left:8%;width:84%;bottom:5.7%;text-align:center;font-size:calc(var(--u)*3.65);font-weight:600;line-height:1.35;z-index:4}
+.footer:before{content:"";display:block;width:calc(var(--u)*8.5);height:1px;background:var(--line);margin:0 auto calc(var(--u)*2)}
+/* Dos productos: fotografías grandes en filas con nombres, sin cortar el plato. */
+.duo-stage{display:flex;flex-direction:column;justify-content:space-between}
+.pair{height:48.2%;display:flex;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:calc(var(--u)*1.4);overflow:hidden}
+.pair-visual{position:relative;width:58%;height:100%;overflow:hidden}
+.pair-visual .media{box-shadow:none;border-radius:calc(var(--u)*1.2)}
+.pair-label{width:42%;padding:0 calc(var(--u)*2.1);text-align:left;font-family:Georgia,'Times New Roman',serif;font-size:calc(var(--u)*5.0);letter-spacing:-.04em;line-height:1.08;overflow-wrap:normal}
+.pair-label small{display:block;font:600 calc(var(--u)*2.35)/1.4 Arial,sans-serif;color:var(--accent);letter-spacing:0;margin-top:calc(var(--u)*1.5)}
+.scene.type .copy{top:46%;transform:translateY(-50%)}
+.scene.type h1{font-size:calc(var(--u)*13.2);line-height:1.02}
+.scene.type .footer{bottom:15%;font-size:calc(var(--u)*4.3)}
+.scene.active .copy{animation:appear .5s ease-out both}
+.scene.type.active .copy{animation:center-appear .5s ease-out both}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes center-appear{from{opacity:0;transform:translateY(-47%)}to{opacity:1;transform:translateY(-50%)}}
+/* Control discreto compartido con la TV de noche. */
+#rotate{position:absolute;top:1.2%;right:1.5%;z-index:10;width:calc(var(--u)*8.5);height:calc(var(--u)*8.5);min-width:36px;min-height:36px;border:0;border-radius:50%;padding:0;background:transparent;color:transparent;font:400 calc(var(--u)*5)/1 Arial;outline:none;cursor:pointer}
+#rotate:after{content:"";position:absolute;right:14%;top:14%;width:4px;height:4px;border-radius:50%;background:#a38b67;opacity:.38}
+#rotate:hover,#rotate.armed{background:rgba(20,56,42,.9);color:#fff8e9;box-shadow:0 0 0 1px #cfbb93}
+#rotate:hover:after,#rotate.armed:after{opacity:0}
+@media (prefers-reduced-motion:reduce){.scene,.asset{transition:none!important}.scene.active .copy{animation:none!important}}
+</style>
+</head>
+<body>
+<main id="screen" aria-label="ISLA — Brunch, matcha, ube y café">
+<button id="rotate" type="button" aria-label="Girar pantalla" title="Girar pantalla">↻</button>
+</main>
+<noscript><div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:#123d2e;color:#fff8e9;font:bold 8vmin Georgia,serif">ISLA<br>Brunch · Matcha · Ube · Café</div></noscript>
+<script>
+/*
+  Escaparate de mañana. Mantén tv-manana-media/ junto al HTML.
+  No depende del index ni modifica la TV de noche.
+  size = dimensiones reales; crop = [x, y, ancho, alto] de la zona segura.
+  La crop sólo encuadra fondo vacío del producto sin editar el archivo.
+*/
+(function(){
+ 'use strict';
+ var base='tv-manana-media/';
+ var P={
+  fru:{file:'fru.webp',size:[1254,1254]},
+  pulled:{file:'pulled.webp',size:[1086,1448]},
+  revuelto:{file:'revueltobrioche.mp4',size:[768,1024]},
+  mango:{file:'matcha-mango.webp',size:[1080,1920],crop:[50,280,980,1500]},
+  fresa:{file:'matcha-fresa.webp',size:[1080,1920],crop:[50,380,980,1400]},
+  ube:{file:'ube.webp',size:[1080,1920],crop:[165,320,915,1440]},
+  cafe:{file:'ice-cream-brulee.webp',size:[1448,1086],crop:[240,0,970,1086]},
+  blue:{file:'blue.webp',size:[1080,1920],crop:[35,200,1010,1550]},
+  bagel:{file:'bagel.webp',size:[1080,1920],crop:[0,545,1080,1050]},
+  dulce:{file:'dulce.webp',size:[1080,1920],crop:[0,510,1080,1110]},
+  serranito:{file:'serranito.webp',size:[1122,1402]},
+  nachos:{file:'nachos.webp',size:[1536,1024]},
+  beber:{file:'beberloop.mp4',size:[1080,1920],crop:[0,130,1080,1700]},
+  comer:{file:'comerloop.mp4',size:[1080,1920],crop:[0,110,1080,1740]}
+ };
+ // Las cuatro categorías estrella deben verse en los primeros 25 segundos.
+ var scenes=[
+  {theme:'forest',layout:'duo',title:['Brunch','en ISLA'],kicker:'DESAYUNOS & BRUNCH',items:[{p:P.fru,name:'Fru Creation',sub:'Brioche'},{p:P.fresa,name:'Matcha frutal',sub:'Ceremonial'}],footer:'Brioches · Matcha · Ube · Café',seconds:4.5},
+  {theme:'matcha',title:['Matcha','ceremonial'],kicker:'MATCHA',p:P.mango,footer:'Frutal · Latte · Cold foam',seconds:5},
+  {theme:'cream',title:['Brioches','gourmet'],kicker:'BRUNCH',p:P.revuelto,footer:'Brioche Revuelto',seconds:6},
+  {theme:'ube',title:['Descubre','el ube'],kicker:'UBE',p:P.ube,footer:'Ube Latte · Frappé · Cold foam',seconds:5},
+  {theme:'coffee',title:['Café','a tu gusto'],kicker:'CAFETERÍA',p:P.cafe,footer:'Ice Cream Brûlée · Cafés clásicos y especiales',seconds:5},
+  {theme:'forest',layout:'duo',title:['Nuestros','brioches'],kicker:'BRUNCH',items:[{p:P.fru,name:'Fru Creation',sub:'Aguacate y huevo'},{p:P.pulled,name:'Pulled Porky',sub:'Pulled pork'}],footer:'Más sabores en nuestra carta',seconds:5.5},
+  {theme:'matcha',title:['Matcha','& Ube'],kicker:'BEBIDAS DE ISLA',p:P.beber,footer:'Matcha · Ube · Smoothies',seconds:10.8},
+  {theme:'cream',layout:'duo',title:['Bagels','& dulce'],kicker:'BRUNCH',items:[{p:P.bagel,name:'Bagels',sub:'Salados'},{p:P.dulce,name:'Brioche dulce',sub:'Dulces de ISLA'}],footer:'Pancakes · Yogures · Carrot cake',seconds:5.5},
+  {theme:'blue',title:['Smoothies','& zumos'],kicker:'BEBIDAS',p:P.blue,footer:'Blue Power Shake · Zumos naturales',seconds:4.7},
+  {theme:'cream',title:['Brunch','a tu manera'],kicker:'DESAYUNOS',p:P.comer,footer:'Brioches · Bagels · Dulces',seconds:8.6},
+  {theme:'forest',layout:'duo',title:['Para','compartir'],kicker:'TAPEO',items:[{p:P.serranito,name:'Serranito',sub:'Toast'},{p:P.nachos,name:'Nachos',sub:'Pulled Isla'}],footer:'También tenemos tapeo',seconds:5.5},
+  {theme:'forest',layout:'type',title:['Hoy toca','ISLA'],kicker:'BRUNCH & BAR',footer:'Brunch · Matcha · Ube · Café',seconds:3}
+ ];
+ var root=document.getElementById('screen'),rotate=document.getElementById('rotate'),layers=[],current=0,front=0,timer=null,armedTimer=null,flip=false,lock=null,started=false;
+ var q=window.location.search||'';
+ try{flip=localStorage.getItem('isla-tv-orientacion')==='izquierda';}catch(e){}
+ if(/(?:[?&])giro=izquierda(?:&|$)/.test(q))flip=true;
+ if(/(?:[?&])giro=derecha(?:&|$)/.test(q))flip=false;
+ if(/(?:[?&])giro=ninguno(?:&|$)/.test(q))document.body.classList.add('giro-ninguno');
+ function applyRotation(){document.body.classList.toggle('flip',flip);rotate.setAttribute('aria-pressed',String(flip));}
+ function arm(){clearTimeout(armedTimer);rotate.classList.add('armed');armedTimer=setTimeout(function(){rotate.classList.remove('armed');},1800);}
+ function turn(){document.body.classList.remove('giro-ninguno');flip=!flip;applyRotation();try{localStorage.setItem('isla-tv-orientacion',flip?'izquierda':'derecha');}catch(e){}arm();}
+ applyRotation();rotate.addEventListener('focus',arm);rotate.addEventListener('click',function(e){e.stopPropagation();turn();});
+ function make(tag,cls,value){var e=document.createElement(tag);if(cls)e.className=cls;if(value)e.textContent=value;return e;}
+ for(var i=0;i<2;i++){var layer=make('section','scene');layer.setAttribute('aria-hidden','true');root.appendChild(layer);layers.push(layer);}
+ function mountMedia(slot,p,slotRatio,padding){
+  var box=p.crop||[0,0,p.size[0],p.size[1]],ratio=box[2]/box[3];
+  var w=Math.min(padding,padding*ratio/slotRatio),h=w*slotRatio/ratio;
+  var media=make('div','media');media.style.width=w+'%';media.style.height=h+'%';
+  var isVideo=/\.mp4$/i.test(p.file),a=make(isVideo?'video':'img','asset');
+  if(isVideo){a.muted=true;a.defaultMuted=true;a.loop=true;a.preload='auto';a.playsInline=true;a.setAttribute('muted','');a.setAttribute('playsinline','');}
+  else{a.alt='';a.decoding='async';}
+  if(p.crop){a.style.width=(p.size[0]/box[2]*100)+'%';a.style.height=(p.size[1]/box[3]*100)+'%';a.style.left=(-box[0]/box[2]*100)+'%';a.style.top=(-box[1]/box[3]*100)+'%';}
+  a.setAttribute('aria-hidden','true');
+  function ready(){a.classList.add('ready');}
+  a.addEventListener(isVideo?'loadeddata':'load',ready);
+  a.addEventListener('error',function(){media.style.visibility='hidden';});
+  media.appendChild(a);slot.appendChild(media);a.src=base+p.file;if(!isVideo&&a.complete&&a.naturalWidth)ready();
+ }
+ function stop(layer){var v=layer.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load();}}
+ function prepare(layer,index){
+  stop(layer);layer.innerHTML='';var c=scenes[index];layer.className='scene '+c.theme+' '+(c.layout||'single');layer.setAttribute('aria-hidden','true');
+  layer.appendChild(make('div','frame'));
+  var brand=make('div','brand','ISLA');brand.appendChild(make('small','','BRUNCH & BAR'));layer.appendChild(brand);
+  var copy=make('div','copy');copy.appendChild(make('p','kicker',c.kicker));
+  var title=make('h1','',c.title[0]);title.appendChild(make('span','',c.title[1]));copy.appendChild(title);layer.appendChild(copy);
+  if(c.p){var stage=make('div','stage');layer.appendChild(stage);mountMedia(stage,c.p,.85*9/16/.57,100);}
+  if(c.items){var duo=make('div','stage duo-stage');layer.appendChild(duo);c.items.forEach(function(item){
+   var row=make('div','pair'),visual=make('div','pair-visual'),label=make('div','pair-label',item.name);
+   if(item.sub)label.appendChild(make('small','',item.sub));row.appendChild(visual);row.appendChild(label);duo.appendChild(row);
+   mountMedia(visual,item.p,.85*.58*9/16/(.57*.482),94);
+  });}
+  if(c.footer)layer.appendChild(make('div','footer',c.footer));
+ }
+ function play(layer){var v=layer.querySelector('video');if(v){try{v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});}catch(e){}}}
+ function next(){return(current+1)%scenes.length;}
+ function cue(){prepare(layers[1-front],next());}
+ function schedule(){clearTimeout(timer);timer=setTimeout(advance,scenes[current].seconds*1000);}
+ function advance(){
+  var previous=layers[front],incoming=layers[1-front];
+  previous.classList.remove('active');previous.classList.add('leaving');previous.setAttribute('aria-hidden','true');
+  current=next();front=1-front;incoming.classList.add('active');incoming.setAttribute('aria-hidden','false');play(incoming);
+  setTimeout(function(){stop(previous);cue();},600);schedule();
+ }
+ function start(){if(started)return;started=true;prepare(layers[front],current);layers[front].classList.add('active');layers[front].setAttribute('aria-hidden','false');play(layers[front]);cue();schedule();}
+ function fullscreen(){if(document.fullscreenElement||document.webkitFullscreenElement)return;var t=document.documentElement,f=t.requestFullscreen||t.webkitRequestFullscreen;if(f){try{var p=f.call(t);if(p&&p.catch)p.catch(function(){});}catch(e){}}}
+ function keepAwake(){if(!lock&&navigator.wakeLock&&navigator.wakeLock.request){navigator.wakeLock.request('screen').then(function(v){lock=v;lock.addEventListener('release',function(){lock=null;});}).catch(function(){});}}
+ document.addEventListener('keydown',function(e){var k=e.key||'',n=e.keyCode;if(k==='r'||k==='R'){turn();e.preventDefault();return;}if(k==='f'||k==='F'){fullscreen();return;}if(/^Arrow/.test(k)||(n>=37&&n<=40)){rotate.focus();arm();e.preventDefault();}});
+ document.addEventListener('click',function(){fullscreen();keepAwake();});document.addEventListener('visibilitychange',function(){if(!document.hidden)keepAwake();});
+ start();keepAwake();
+}());
+</script>
+</body>
+</html>
