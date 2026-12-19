@@ -82,9 +82,9 @@ h1 span{display:block;color:#f0c484;font-style:italic}
   {type:'type',kicker:'AFTER DARK',title:['Tapeo, cenas','y cócteles'],detail:'Tu noche empieza en ISLA',seconds:3},
   {type:'food-landscape photo',kicker:'TAPEO',title:['Nachos','Pulled Isla'],detail:'Para compartir',seconds:4.5,media:'fotos/nachos.webp',size:[1536,1024],bounds:[37,74]},
   {type:'squared food-portrait photo',kicker:'TAPEO',title:['Provolone','fundido'],detail:'Para compartir',seconds:4.5,media:'fotos/provolone.webp',size:[1122,1402]},
-  {type:'motion photo',kicker:'CENAS',title:['Brioches','gourmet'],detail:'Pulled Porky',seconds:6,media:'videos/pulled-tv.webp',size:[768,1024],crop:[0,100,768,864]},
-  {type:'motion photo',kicker:'CENAS',title:['Brioches','gourmet'],detail:'Revuelto Isla',seconds:6,media:'videos/revueltobrioche-tv.webp',size:[768,1024],crop:[0,100,768,864]},
-  {type:'motion photo',kicker:'TAPEO & CENAS',title:['Serranito','Isla'],detail:'Para compartir',seconds:6,media:'videos/serranitoisla-tv.webp',size:[768,960],crop:[0,60,768,864]},
+  {type:'motion photo',kicker:'CENAS',title:['Brioches','gourmet'],detail:'Pulled Porky',seconds:6,media:'videos/pulled-tv.webp',size:[768,1024],bounds:[30,85]},
+  {type:'motion photo',kicker:'CENAS',title:['Brioches','gourmet'],detail:'Revuelto Isla',seconds:6,media:'videos/revueltobrioche-tv.webp',size:[768,1024],bounds:[30,85]},
+  {type:'motion photo',kicker:'TAPEO & CENAS',title:['Serranito','Isla'],detail:'Para compartir',seconds:6,media:'videos/serranitoisla-tv.webp',size:[768,960],bounds:[30,85]},
   {type:'portrait photo',kicker:'COCTELERÍA',title:['Cócteles','de autor'],seconds:4.5,media:'fotos/donjuliopump.webp',size:[1365,2048],crop:[95,460,1165,1390],bounds:[31,91]},
   {type:'portrait photo',kicker:'COCTELERÍA',title:['Cócteles','de autor'],seconds:4.5,media:'fotos/chaipump1.webp',size:[1365,2048],crop:[20,720,1100,1320],bounds:[31,91]},
   {type:'squared photo',kicker:'COCTELERÍA',title:['Cócteles','de autor'],detail:'ISLA After Dark',seconds:4.5,media:'fotos/oldpump.webp',size:[1024,1024]},
@@ -134,22 +134,36 @@ h1 span{display:block;color:#f0c484;font-style:italic}
   container.style.height=h+'%';
   container.style.top=(bounds[0]+(bounds[1]-bounds[0]-h)/2)+'%';
  }
+ function place(asset,cfg){
+  var c=cfg.crop,sz=cfg.size;
+  if(c){
+   asset.style.width=(sz[0]/c[2]*100)+'%';asset.style.height=(sz[1]/c[3]*100)+'%';
+   asset.style.left=(-c[0]/c[2]*100)+'%';asset.style.top=(-c[1]/c[3]*100)+'%';
+  }else{
+   asset.style.width='100%';asset.style.height='100%';asset.style.left='0';asset.style.top='0';
+  }
+ }
  /* Imágenes fijas y animadas comparten exactamente la misma capa gráfica.
-    Evita que el motor de vídeo de Fire TV omita la rotación o el recorte. */
+    Al cargar, se lee el tamaño REAL del archivo: la caja se ajusta a su proporción
+    exacta (sin barras ni recortes). El recorte solo se aplica si el archivo tiene
+    la proporción declarada en size; si no, se muestra completo. */
  function loadAsset(container,path,cfg){
   if(!path)return;
   var asset=make('img','asset');
   asset.setAttribute('aria-hidden','true');
   asset.alt='';asset.decoding='async';
-  if(cfg.crop){
-   var c=cfg.crop,sz=cfg.size;
-   asset.style.width=(sz[0]/c[2]*100)+'%';
-   asset.style.height=(sz[1]/c[3]*100)+'%';
-   asset.style.left=(-c[0]/c[2]*100)+'%';
-   asset.style.top=(-c[1]/c[3]*100)+'%';
-  }
+  place(asset,cfg);
   var publicTried=false;
-  function ready(){if(asset.parentNode===container)asset.classList.add('ready');}
+  function adjust(){
+   var nw=asset.naturalWidth,nh=asset.naturalHeight;
+   if(!nw||!nh)return;
+   var d=cfg.size,real={size:[nw,nh],bounds:cfg.bounds};
+   if(cfg.crop&&Math.abs(nw/nh-d[0]/d[1])<.02){
+    var k=nw/d[0];real.crop=cfg.crop.map(function(v){return v*k;});
+   }
+   fitMedia(container,real);place(asset,real);
+  }
+  function ready(){if(asset.parentNode===container){adjust();asset.classList.add('ready');}}
   function fail(){
    if(asset.parentNode!==container)return;
    if(!publicTried && asset.src!==PUBLIC_BASE+path){publicTried=true;asset.src=PUBLIC_BASE+path;return;}
